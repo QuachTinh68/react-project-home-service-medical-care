@@ -1,0 +1,127 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+}
+
+:root {
+      --color-xanh-dam-1-nua: #1A6A73;
+      --color-xanh-dam-nhat: #005963;
+      --color-xanh-nhat: #00ACB1;
+      --border-goc: 10px;
+      --color-xanh-la: #08d75e;
+}
+
+a {
+      text-decoration: none;
+      color: white;
+}
+
+body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+}
+
+.heading-ngang {
+      background-color: var(--color-xanh-dam-nhat);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+}
+
+.heading-ngang .logo {
+      display: flex;
+      align-items: center;
+      color: white;
+      margin-left: 70px;
+}
+
+.heading-ngang .logo img {
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 100%;
+}
+
+.heading-ngang .logo p {
+      font-weight: 600;
+}
+
+.notif-btn {
+      background: #e6f7fa;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #00ACB1;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 950px;
+}
+
+.notif-btn:hover {
+      background: var(--color-xanh-nhat);
+      color: #fff;
+}
+
+.user-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-right: 40px;
+      padding: 10px;
+}
+
+.user-option i {
+      color: var(--color-xanh-nhat);
+}
+
+.user-option p {
+      color: white;
+      font-weight: 600;
+}
+
+.user-option button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+}
+
+/* hiển thị menu option */
+.account-dropdown {
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background-color: var(--color-xanh-nhat);
+      color: white;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+      margin-top: 40px;
+      margin-right: 20px;
+      z-index: 1000;
+      width: 180px;
+}
+
+.account-dropdown ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+}
+
+.account-dropdown li {
+      padding: 10px 15px;
+      cursor: pointer;
+}
+
+.account-dropdown li:hover {
+      background-color: var(--color-xanh-dam-1-nua);
+}
