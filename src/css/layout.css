@@ -1,0 +1,32 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+}
+
+:root {
+      --color-xanh-dam-1-nua: #1A6A73;
+      --color-xanh-dam-nhat: #005963;
+      --color-xanh-nhat: #00ACB1;
+      --border-goc: 10px;
+      --color-xanh-la: #08d75e;
+}
+
+a {
+      text-decoration: none;
+      color: white;
+}
+
+body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+}
+
+/* Main content layout */
+.main-content {
+      display: flex;
+      background-color: #f5f5f5;
+      min-height: 100vh;
+}
