@@ -13,22 +13,22 @@ function SideBar() {
                         <span>ADMIN</span>
                   </div>
                   <ul>
-                        <NavLink to="/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/Admin" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Tổng quan</li>
                         </NavLink>
-                        <NavLink to="/taikhoan" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/Account" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Quản lý tài khoản</li>
                         </NavLink>
-                        <NavLink to="/dichvu" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/Service" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Quản lý dịch vụ</li>
                         </NavLink>
-                        <NavLink to="/phanloai" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/Categorize" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Quản lý phân loại</li>
                         </NavLink>
-                        <NavLink to="/benh-an" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/MedicalRecord" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Hồ sơ bệnh án</li>
                         </NavLink>
-                        <NavLink to="/hoadon" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <NavLink to="/Bill" className={({ isActive }) => (isActive ? 'active' : '')}>
                               <li>Quản lý hóa đơn</li>
                         </NavLink>
                   </ul>

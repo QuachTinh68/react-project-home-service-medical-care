@@ -3,7 +3,7 @@ import '../css/heading.css';
 import { useNavigate } from "react-router-dom";
 import logo from '../assets/Logo_brand.png';
 
-function HeadingNgang() {
+function Heading() {
       const navigate = useNavigate();
       const [showDropdown, setShowDropdown] = useState(false);
       const dropdownRef = useRef(null);
@@ -61,4 +61,4 @@ function HeadingNgang() {
       );
 }
 
-export default HeadingNgang;
+export default Heading;

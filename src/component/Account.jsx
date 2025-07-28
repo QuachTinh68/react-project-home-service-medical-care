@@ -223,7 +223,7 @@ const initialAccounts = [
       },
 ];
 
-function TaiKhoan() {
+function Account() {
       //gán data
       const [accounts, setAccounts] = useState(initialAccounts);
       //tạo state điều khiển
@@ -502,4 +502,4 @@ function TaiKhoan() {
       );
 }
 
-export default TaiKhoan;
+export default Account;
