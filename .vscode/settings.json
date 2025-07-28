@@ -1,0 +1,81 @@
+{
+// Specific version typescript to use in VS Code
+"typescript.tsdk": "./node_modules/typescript/lib",
+"files.exclude": {
+    "node_modules": true,
+    ".history": true
+},
+"javascript.suggest.autoImports": true,
+"editor.snippetSuggestions": "inline",
+"editor.detectIndentation": false,
+"editor.formatOnSave": true,
+// Config for html's files
+"[html]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+},
+// Config for css's files
+"[css]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+},
+// Config for scss's files
+"[scss]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+},
+// Config for json's files
+"[json]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+},
+// Config for javascript's files
+"[javascript]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit",
+     "source.organizeImports": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+},
+// Config for typescript's files
+"[typescript]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit",
+     "source.organizeImports": "explicit",
+     "javascript.suggest.autoImports": "explicit",
+    },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2,
+    "editor.snippetSuggestions": "inline",
+
+},
+// Config for typescriptreact's files
+"[typescriptreact]": {
+   "editor.codeActionsOnSave": {
+     "source.fixAll": "explicit",
+     "source.organizeImports": "explicit"
+   },
+   "editor.defaultFormatter": "esbenp.prettier-vscode",
+   "editor.insertSpaces": true,
+   "editor.tabSize": 2
+}
+}
