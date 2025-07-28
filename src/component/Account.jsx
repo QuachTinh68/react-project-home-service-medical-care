@@ -9,6 +9,7 @@ import axios from "axios";
 const ACCOUNT_INITIAL_VALUES = {
       id: "",
       name: "",
+      password: "",
       email: "",
       phone: "",
       dob: "",

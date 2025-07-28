@@ -40,9 +40,11 @@ body {
 }
 
 .heading-ngang .logo img {
-      height: 40px;
-      margin-right: 10px;
-      border-radius: 100%;
+  height: 40px;
+  width: 40px; 
+  margin-right: 10px;
+  border-radius: 50%;
+  display: flex;
 }
 
 .heading-ngang .logo p {

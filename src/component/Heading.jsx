@@ -28,7 +28,7 @@ function Heading() {
             e.preventDefault();
             const confirmed = window.confirm("Bạn có chắc chắn muốn đăng xuất không?");
             if (confirmed) {
-                  navigate("/dangnhap");
+                  navigate("/Login");
             }
       };
 
