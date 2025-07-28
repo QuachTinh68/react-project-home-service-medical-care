@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../css/taikhoan.css";
 import DetailAccount from "./DetailAccount";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { PHONE_REGEX } from "utils/constant";
+import axios from "axios";
 
 const ACCOUNT_INITIAL_VALUES = {
       id: "",
@@ -37,201 +38,22 @@ const roleMap = {
       medicalstaff: "MedicalStaff",
 };
 
-const initialAccounts = [
-      {
-            id: "admin1",
-            name: "Nguyễn Văn A",
-            email: "vana@gmail.com",
-            phone: "0901234567",
-            role: "admin",
-            dob: "1990-01-01",
-            address: "123 Đường A, Quận 1, TP.HCM",
-            status: "active",
-            created: "2023-01-10",
-            history: [
-                  { time: "2024-07-15 09:00", action: "Đăng nhập hệ thống" },
-                  { time: "2024-07-15 09:05", action: "Cập nhật hồ sơ" },
-            ],
-      },
-      {
-            id: "user2",
-            name: "Trần Thị B",
-            email: "thib@gmail.com",
-            phone: "0902345678",
-            role: "customer",
-            dob: "1992-02-02",
-            address: "456 Đường B, Quận 2, TP.HCM",
-            status: "inactive",
-            created: "2023-03-05",
-            history: [{ time: "2024-07-15 19:05", action: "Cập nhật hồ sơ" }],
-      },
-      {
-            id: "MS01",
-            name: "Bác sĩ Demo 1",
-            email: "doctor1@demo.com",
-            phone: "0903456789",
-            role: "medicalstaff",
-            dob: "1985-03-03",
-            address: "789 Đường C, Quận 3, TP.HCM",
-            status: "active",
-            created: "2023-02-12",
-            history: [{ time: "2024-07-16 08:45", action: "Thêm dịch vụ mới" }],
-      },
-      {
-            id: "user3",
-            name: "Lê Văn C",
-            email: "levanc@gmail.com",
-            phone: "0904567890",
-            role: "customer",
-            dob: "1993-03-03",
-            address: "Quận 3, TP.HCM",
-            status: "active",
-            created: "2023-04-01",
-            history: [{ time: "2024-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "user4",
-            name: "Ngô Văn D",
-            email: "ngovand@gmail.com",
-            phone: "0905678901",
-            role: "customer",
-            dob: "1994-04-04",
-            address: "Quận 4, TP.HCM",
-            status: "inactive",
-            created: "2023-05-01",
-            history: [{ time: "2024-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "user5",
-            name: "Phạm Thị E",
-            email: "phamthe@gmail.com",
-            phone: "0906789012",
-            role: "customer",
-            dob: "1995-05-05",
-            address: "Quận 5, TP.HCM",
-            status: "active",
-            created: "2023-06-01",
-            history: [{ time: "2025-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "user6",
-            name: "Trần Văn F",
-            email: "tranvanf@gmail.com",
-            phone: "0907890123",
-            role: "customer",
-            dob: "1996-06-06",
-            address: "Quận 6, TP.HCM",
-            status: "inactive",
-            created: "2023-07-01",
-            history: [{ time: "2024-08-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "user7",
-            name: "Lê Thị G",
-            email: "lethig@gmail.com",
-            phone: "0908901234",
-            role: "customer",
-            dob: "1997-07-07",
-            address: "Quận 7, TP.HCM",
-            status: "active",
-            created: "2023-08-01",
-            history: [{ time: "2024-07-20 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS02",
-            name: "Bác sĩ Demo 2",
-            email: "doctor2@demo.com",
-            phone: "0909012345",
-            role: "medicalstaff",
-            dob: "1986-08-08",
-            address: "Quận 8, TP.HCM",
-            status: "inactive",
-            created: "2023-09-01",
-            history: [{ time: "2024-09-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS03",
-            name: "Bác sĩ Demo 3",
-            email: "doctor3@demo.com",
-            phone: "0910123456",
-            role: "medicalstaff",
-            dob: "1987-09-09",
-            address: "Quận 9, TP.HCM",
-            status: "active",
-            created: "2023-10-01",
-            history: [{ time: "2024-07-30 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS04",
-            name: "Bác sĩ Demo 4",
-            email: "doctor4@demo.com",
-            phone: "0911234567",
-            role: "medicalstaff",
-            dob: "1988-10-10",
-            address: "Quận 10, TP.HCM",
-            status: "inactive",
-            created: "2023-11-01",
-            history: [{ time: "2024-06-25 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS05",
-            name: "Bác sĩ Demo 5",
-            email: "doctor5@demo.com",
-            phone: "0912345678",
-            role: "medicalstaff",
-            dob: "1989-11-11",
-            address: "Quận 11, TP.HCM",
-            status: "active",
-            created: "2023-12-01",
-            history: [{ time: "2025-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS06",
-            name: "Bác sĩ Demo 6",
-            email: "doctor6@demo.com",
-            phone: "0913456789",
-            role: "medicalstaff",
-            dob: "1990-12-12",
-            address: "Quận 12, TP.HCM",
-            status: "active",
-            created: "2024-01-01",
-            history: [{ time: "2025-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "MS07",
-            name: "Bác sĩ Demo 7",
-            email: "doctor7@demo.com",
-            phone: "0914567890",
-            role: "medicalstaff",
-            dob: "1991-01-13",
-            address: "Quận Bình Thạnh, TP.HCM",
-            status: "inactive",
-            created: "2024-02-01",
-            history: [{ time: "2023-07-15 09:05", action: "Tạo tài khoản" }],
-      },
-      {
-            id: "user8",
-            name: "Nguyễn Văn H",
-            email: "vanh@gmail.com",
-            phone: "0915678901",
-            role: "customer",
-            dob: "1998-08-08",
-            address: "Quận Tân Bình, TP.HCM",
-            status: "active",
-            created: "2023-03-03",
-            history: [{ time: "2025-10-15 09:05", action: "Tạo tài khoản" }],
-      },
-];
 
 function Account() {
       //gán data
-      const [accounts, setAccounts] = useState(initialAccounts);
+      const [accounts, setAccounts] = useState([]);
+
+      useEffect(() => {
+            axios.get("http://localhost:3001/users")
+                  .then(res => setAccounts(res.data))
+                  .catch(err => console.error("Lỗi tải danh sách tài khoản:", err));
+      }, []);
       //tạo state điều khiển
       const [mode, setMode] = useState("list"); // list | add | view | edit
       //generate tự động id
       const generateUniqueId = (role) => {
             let prefix =
-                  role === "admin" ? "admin" : role === "medicalstaff" ? "MS" : "user";
+                  role === "admin" ? "ADMIN" : role === "medicalstaff" ? "MS" : "USER";
             let index = 1;
             let newId = "";
             do {
@@ -316,17 +138,38 @@ function Account() {
                         ],
                   };
 
-                  setAccounts((prev) => [...prev, newAccount]);
+                  axios.post("http://localhost:3001/users", newAccount)
+                        .then(res => {
+                              setAccounts(prev => [...prev, res.data]);
+                              alert("Thêm tài khoản thành công!");
+                              setMode("list");
+                              resetForm();
+                        })
+                        .catch(err => {
+                              console.error("Lỗi khi thêm tài khoản:", err);
+                              alert("Thêm tài khoản thất bại!");
+                        });
                   setMode("list");
                   resetForm();
-                  alert("Thêm tài khoản thành công!");
                   return;
             }
 
-            setAccounts((prev) => prev.map((acc) => (acc.id === id ? values : acc)));
+            axios.put(`http://localhost:3001/users/${id}`, values)
+                  .then(res => {
+                        setAccounts(prev =>
+                              prev.map(acc => (acc.id === id ? res.data : acc))
+                        );
+                        alert("Cập nhật tài khoản thành công!");
+                        setMode("list");
+                        resetForm();
+                  })
+                  .catch(err => {
+                        console.error("Lỗi khi cập nhật:", err);
+                        alert("Cập nhật tài khoản thất bại!");
+                  });
+
             setMode("list");
             resetForm();
-            alert("Cập nhật tài khoản thành công!");
       };
 
       const handleClosedForm = () => {
@@ -445,9 +288,15 @@ function Account() {
                                                                   className="btn btn-delete"
                                                                   onClick={() => {
                                                                         if (window.confirm("Bạn có chắc chắn muốn xóa?")) {
-                                                                              setAccounts((prev) =>
-                                                                                    prev.filter((a) => a.id !== acc.id)
-                                                                              );
+                                                                              axios.delete(`http://localhost:3001/users/${acc.id}`)
+                                                                                    .then(() => {
+                                                                                          setAccounts(prev => prev.filter((a) => a.id !== acc.id));
+                                                                                          alert("Xóa tài khoản thành công!");
+                                                                                    })
+                                                                                    .catch(err => {
+                                                                                          console.error("Lỗi xóa:", err);
+                                                                                          alert("Xóa tài khoản thất bại!");
+                                                                                    });
                                                                         }
                                                                   }}
                                                             >

@@ -1,0 +1,295 @@
+{
+  "users": [
+    {
+      "id": "ADMIN1",
+      "name": "Nguyễn Văn A",
+      "email": "vana@gmail.com",
+      "phone": "0901234567",
+      "role": "admin",
+      "dob": "1990-01-01",
+      "address": "123 Đường A, Quận 1, TP.HCM",
+      "status": "active",
+      "created": "2023-01-10",
+      "history": [
+        {
+          "time": "2024-07-15 09:00",
+          "action": "Đăng nhập hệ thống"
+        },
+        {
+          "time": "2024-07-15 09:05",
+          "action": "Cập nhật hồ sơ"
+        }
+      ]
+    },
+    {
+      "id": "USER02",
+      "name": "Trần Thị B",
+      "email": "thib@gmail.com",
+      "phone": "0902345678",
+      "role": "customer",
+      "dob": "1992-02-02",
+      "address": "456 Đường B, Quận 2, TP.HCM",
+      "status": "inactive",
+      "created": "2023-03-05",
+      "history": [
+        {
+          "time": "2024-07-15 19:05",
+          "action": "Cập nhật hồ sơ"
+        }
+      ]
+    },
+    {
+      "id": "MS01",
+      "name": "Bác sĩ Demo 1",
+      "email": "doctor1@demo.com",
+      "phone": "0903456789",
+      "role": "medicalstaff",
+      "dob": "1985-03-03",
+      "address": "789 Đường C, Quận 3, TP.HCM",
+      "status": "active",
+      "created": "2023-02-12",
+      "history": [
+        {
+          "time": "2024-07-16 08:45",
+          "action": "Thêm dịch vụ mới"
+        }
+      ]
+    },
+    {
+      "id": "USER03",
+      "name": "Lê Văn C",
+      "email": "levanc@gmail.com",
+      "phone": "0904567890",
+      "role": "customer",
+      "dob": "1993-03-03",
+      "address": "Quận 3, TP.HCM",
+      "status": "active",
+      "created": "2023-04-01",
+      "history": [
+        {
+          "time": "2024-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER04",
+      "name": "Ngô Văn D",
+      "email": "ngovand@gmail.com",
+      "phone": "0905678901",
+      "role": "customer",
+      "dob": "1994-04-04",
+      "address": "Quận 4, TP.HCM",
+      "status": "inactive",
+      "created": "2023-05-01",
+      "history": [
+        {
+          "time": "2024-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER05",
+      "name": "Phạm Thị E",
+      "email": "phamthe@gmail.com",
+      "phone": "0906789012",
+      "role": "customer",
+      "dob": "1995-05-05",
+      "address": "Quận 5, TP.HCM",
+      "status": "active",
+      "created": "2023-06-01",
+      "history": [
+        {
+          "time": "2025-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER06",
+      "name": "Trần Văn F",
+      "email": "tranvanf@gmail.com",
+      "phone": "0907890123",
+      "role": "customer",
+      "dob": "1996-06-06",
+      "address": "Quận 6, TP.HCM",
+      "status": "inactive",
+      "created": "2023-07-01",
+      "history": [
+        {
+          "time": "2024-08-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER07",
+      "name": "Lê Thị G",
+      "email": "lethig@gmail.com",
+      "phone": "0908901234",
+      "role": "customer",
+      "dob": "1997-07-07",
+      "address": "Quận 7, TP.HCM",
+      "status": "active",
+      "created": "2023-08-01",
+      "history": [
+        {
+          "time": "2024-07-20 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS02",
+      "name": "Bác sĩ Demo 2",
+      "email": "doctor2@demo.com",
+      "phone": "0909012345",
+      "role": "medicalstaff",
+      "dob": "1986-08-08",
+      "address": "Quận 8, TP.HCM",
+      "status": "inactive",
+      "created": "2023-09-01",
+      "history": [
+        {
+          "time": "2024-09-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS03",
+      "name": "Bác sĩ Demo 3",
+      "email": "doctor3@demo.com",
+      "phone": "0910123456",
+      "role": "medicalstaff",
+      "dob": "1987-09-09",
+      "address": "Quận 9, TP.HCM",
+      "status": "active",
+      "created": "2023-10-01",
+      "history": [
+        {
+          "time": "2024-07-30 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS04",
+      "name": "Bác sĩ Demo 4",
+      "email": "doctor4@demo.com",
+      "phone": "0911234567",
+      "role": "medicalstaff",
+      "dob": "1988-10-10",
+      "address": "Quận 10, TP.HCM",
+      "status": "inactive",
+      "created": "2023-11-01",
+      "history": [
+        {
+          "time": "2024-06-25 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS05",
+      "name": "Bác sĩ Demo 5",
+      "email": "doctor5@demo.com",
+      "phone": "0912345678",
+      "role": "medicalstaff",
+      "dob": "1989-11-11",
+      "address": "Quận 11, TP.HCM",
+      "status": "active",
+      "created": "2023-12-01",
+      "history": [
+        {
+          "time": "2025-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS06",
+      "name": "Bác sĩ Demo 6",
+      "email": "doctor6@demo.com",
+      "phone": "0913456789",
+      "role": "medicalstaff",
+      "dob": "1990-12-12",
+      "address": "Quận 12, TP.HCM",
+      "status": "active",
+      "created": "2024-01-01",
+      "history": [
+        {
+          "time": "2025-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "MS07",
+      "name": "Bác sĩ Demo 7",
+      "email": "doctor7@demo.com",
+      "phone": "0914567890",
+      "role": "medicalstaff",
+      "dob": "1991-01-13",
+      "address": "Quận Bình Thạnh, TP.HCM",
+      "status": "inactive",
+      "created": "2024-02-01",
+      "history": [
+        {
+          "time": "2023-07-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER8",
+      "name": "Nguyễn Văn H",
+      "email": "vanh@gmail.com",
+      "phone": "0915678901",
+      "role": "customer",
+      "dob": "1998-08-08",
+      "address": "Quận Tân Bình, TP.HCM",
+      "status": "active",
+      "created": "2023-03-03",
+      "history": [
+        {
+          "time": "2025-10-15 09:05",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER1",
+      "name": "Ngân Lê",
+      "email": "nganle@gmail.com",
+      "phone": "0912345625",
+      "dob": "2004-09-29",
+      "address": "Huế city",
+      "role": "customer",
+      "status": "active",
+      "created": "2025-07-28",
+      "history": [
+        {
+          "time": "14:39:28 28/7/2025",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "DV01",
+      "name": "Khám tổng quát",
+      "price": 150000
+    }
+  ],
+  "appointments": [
+    {
+      "id": "AP001",
+      "userId": "admin1",
+      "serviceId": "DV01",
+      "date": "2025-08-01"
+    }
+  ]
+}
