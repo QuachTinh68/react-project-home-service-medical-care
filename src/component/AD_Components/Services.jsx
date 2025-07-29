@@ -1,66 +1,99 @@
 import React, { useEffect, useState } from "react";
-import "../css/Category.css";
+import "../../css/Services.css";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
-import DetailCategory from "./DetailCategory";
+import DetailServices from "./DetailServices";
 
-const SERVICECATEGORY_INITIAL_VALUES = {
+const SERVICES_INITIAL_VALUES = {
       id: "",
       name: "",
       description: "",
-      status: "active",
-      serviceCount: 0,
+      categoryId: "",
+      price: 0,
+      status: "pending",
       created: "",
       creator: "",
 };
 
-const ValidateCategorychema = Yup.object().shape({
+const ValidateServiceschema = Yup.object().shape({
       name: Yup.string().required("Tên phân loại không được để trống!!"),
       description: Yup.string().required("Mô tả không được để trống!!"),
+      categoryId: Yup.string().required("Phân loại không được để trống!!"),
+      price: Yup.number()
+            .min(0, "Giá không được âm!")
+            .required("Giá không được để trống!!"),
 });
 
 
-function ServicesCategory() {
+function Services() {
       //gán data
+      const [services, setServices] = useState([]);
       const [categories, setCategories] = useState([]);
+      const [loading, setLoading] = useState(true);
 
       //lưu data account đang đăng Nhập
       const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
       useEffect(() => {
-            axios.get("http://localhost:3001/servicesCategory")
-                  .then(res => setCategories(res.data))
-                  .catch(err => console.error("Lỗi tải danh sách phân loại:", err));
+            Promise.all([
+                  axios.get("http://localhost:3001/services"),
+                  axios.get("http://localhost:3001/servicesCategory"),
+            ])
+                  .then(([servicesRes, categoriesRes]) => {
+                        setServices(servicesRes.data);
+                        setCategories(categoriesRes.data);
+                        setLoading(false);
+                  })
+                  .catch((err) => {
+                        console.error("Lỗi khi tải dữ liệu:", err);
+                        setLoading(false);
+                  });
       }, []);
       //tạo state điều khiển
       const [mode, setMode] = useState("list"); // list | add | view | edit
       //generate tự động id
-      const generateUniqueId = (categories) => {
+      const generateUniqueId = (services) => {
             let index = 1;
             let newId = "";
             do {
                   const paddedIndex = index.toString().padStart(2, "0");
-                  newId = `CAT${paddedIndex}`;
+                  newId = `SVC${paddedIndex}`;
                   index++;
-            } while (categories.some((cat) => cat.id === newId));
+            } while (categories.some((svc) => svc.id === newId));
             return newId;
       };
+      //lấy tên category
+      // const getCategoryName = (categoryId) => {
+      //       const category = categories.find(c => c.id === categoryId);
+      //       return category ? category.name : "Không rõ";
+      // };
       //gán biến để filter và search
       const [searchTerm, setSearchTerm] = useState("");
       const [filterStatus, setFilterStatus] = useState("");
+      const [priceFilter, setPriceFilter] = useState(""); // "", "<150", "150-250", ">250"
+      const [categoryFilter, setCategoryFilter] = useState(""); // Mã phân loại hoặc ""
 
 
       // Lọc dữ liệu theo tìm kiếm và bộ lọc
-      const filteredCategories = categories.filter((cat) => {
+      const filteredServices = services.filter((svc) => {
             const lowerSearch = searchTerm.toLowerCase();
 
             const matchSearch =
-                  cat.id.toLowerCase().startsWith(lowerSearch) ||
-                  cat.name.toLowerCase().startsWith(lowerSearch);
-            const matchStatus = filterStatus === "" || cat.status === filterStatus;
+                  svc.id.toLowerCase().startsWith(lowerSearch) ||
+                  svc.name.toLowerCase().startsWith(lowerSearch);
 
-            return matchSearch && matchStatus;
+            const matchStatus = filterStatus === "" || svc.status === filterStatus;
+
+            const matchCategory = categoryFilter === "" || svc.categoryId === categoryFilter;
+
+            const price = Number(svc.price);
+            let matchPrice = true;
+            if (priceFilter === "<200000") matchPrice = price < 200000;
+            else if (priceFilter === "200000-350000") matchPrice = price >= 200000 && price <= 350000;
+            else if (priceFilter === ">350000") matchPrice = price > 350000;
+
+            return matchSearch && matchStatus && matchCategory && matchPrice;
       });
 
       //set page và số data phân trang
@@ -68,12 +101,12 @@ function ServicesCategory() {
       const itemsPerPage = 10;
 
       // Tính tổng số trang
-      const totalPages = Math.ceil(filteredCategories.length / itemsPerPage);
+      const totalPages = Math.ceil(filteredServices.length / itemsPerPage);
 
       // Cắt dữ liệu theo trang
       const indexOfLastItem = currentPage * itemsPerPage;
       const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-      const currentItems = filteredCategories.slice(
+      const currentItems = filteredServices.slice(
             indexOfFirstItem,
             indexOfLastItem
       );
@@ -89,16 +122,16 @@ function ServicesCategory() {
             validateField,
             ...methods
       } = useFormik({
-            initialValues: SERVICECATEGORY_INITIAL_VALUES,
+            initialValues: SERVICES_INITIAL_VALUES,
             onSubmit: async (values) => {
-                  await handleAddNewOrChangeCategory(mode);
+                  await handleAddNewOrChangeServices(mode);
             },
-            validationSchema: ValidateCategorychema,
+            validationSchema: ValidateServiceschema,
             validateOnChange: false,
       });
 
       //   Hàm validation khi nhấn lưu
-      const handleAddNewOrChangeCategory = async (action) => {
+      const handleAddNewOrChangeServices = async (action) => {
             const { id } = values;
             // validation form
             const isErrors = await validateForm();
@@ -108,50 +141,86 @@ function ServicesCategory() {
             }
             // Nếu acction là add
             if (action === "add") {
-                  const newId = generateUniqueId(categories);
+                  const newId = generateUniqueId(services);
                   const created = new Date().toISOString().slice(0, 10);
 
-                  const newCategories = {
+                  const newServices = {
                         ...values,
                         id: newId,
                         created,
                         creator: currentUser.id,
                         status: values.status || "active",
                   };
+                  try {
+                        //thêm dịch vụ vào api
+                        axios.post("http://localhost:3001/services", newServices)
+                        //tìm phân loại được chọn của dịch vụ mới
+                        const selectedCategoryId = values.categoryId;
+                        const category = categories.find(c => c.id === selectedCategoryId);
 
-                  axios.post("http://localhost:3001/servicesCategory", newCategories)
-                        .then(res => {
-                              setCategories(prev => [...prev, res.data]);
-                              alert("Thêm phân loại thành công!");
-                              setMode("list");
-                              resetForm();
-                        })
-                        .catch(err => {
-                              console.error("Lỗi khi thêm phân loại:", err);
-                              alert("Thêm phân loại thất bại!");
-                        });
-                  setMode("list");
-                  resetForm();
-                  return;
-            }
+                        if (category) {
+                              // 3. Tăng serviceCount
+                              const updatedCategory = {
+                                    ...category,
+                                    serviceCount: (category.serviceCount || 0) + 1,
+                              };
+                              // 4. Cập nhật phân loại
+                              await axios.put(`http://localhost:3001/servicesCategory/${category.id}`, updatedCategory);
+                        }
 
-            axios.put(`http://localhost:3001/servicesCategory/${id}`, values)
-                  .then(res => {
-                        setCategories(prev =>
-                              prev.map(cat => (cat.id === id ? res.data : cat))
-                        );
-                        alert("Cập nhật phân loại thành công!");
+                        alert("Thêm dịch vụ thành công!");
                         setMode("list");
                         resetForm();
-                  })
-                  .catch(err => {
-                        console.error("Lỗi khi cập nhật:", err);
-                        alert("Cập nhật phân loại thất bại!");
-                  });
+                  } catch (err) {
+                        console.error("Lỗi khi thêm dịch vụ:", err);
+                        alert("Lỗi thêm dịch vụ hoặc cập nhật phân loại.");
+                  }
+            }
+            if (action === "edit") {
+                  try {
+                        const res = await axios.put(`http://localhost:3001/services/${values.id}`, values);
+                        setServices(prev =>
+                              prev.map(service => (service.id === values.id ? res.data : service))
+                        );
 
-            setMode("list");
-            resetForm();
+                        // Xử lý thay đổi categoryId và cập nhật serviceCount
+                        const oldCategoryId = values.oldCategoryId;
+                        const newCategoryId = values.categoryId;
+
+                        if (oldCategoryId && oldCategoryId !== newCategoryId) {
+                              try {
+                                    // Giảm ở category cũ
+                                    const oldCategoryRes = await axios.get(`http://localhost:3001/servicesCategory/${oldCategoryId}`);
+                                    const oldCount = oldCategoryRes.data.serviceCount || 0;
+                                    await axios.put(`http://localhost:3001/servicesCategory/${oldCategoryId}`, {
+                                          ...oldCategoryRes.data,
+                                          serviceCount: Math.max(0, oldCount - 1),
+                                    });
+
+                                    // Tăng ở category mới
+                                    const newCategoryRes = await axios.get(`http://localhost:3001/servicesCategory/${newCategoryId}`);
+                                    const newCount = newCategoryRes.data.serviceCount || 0;
+                                    await axios.put(`http://localhost:3001/servicesCategory/${newCategoryId}`, {
+                                          ...newCategoryRes.data,
+                                          serviceCount: newCount + 1,
+                                    });
+                              } catch (err) {
+                                    console.error("Lỗi cập nhật serviceCount:", err);
+                                    alert("Cập nhật dịch vụ thành công nhưng lỗi cập nhật serviceCount.");
+                              }
+                        }
+
+                        alert("Cập nhật dịch vụ thành công!");
+                        setMode("list");
+                        resetForm();
+                  } catch (err) {
+                        console.error("Lỗi khi cập nhật:", err);
+                        alert("Cập nhật dịch vụ thất bại!");
+                  }
+            }
+
       };
+
 
       const handleClosedForm = () => {
             setMode("list");
@@ -163,13 +232,13 @@ function ServicesCategory() {
       };
 
       return (
-            <main className="category-container">
+            <main className="services-container">
                   {mode === "list" && (
                         <>
-                              <h2 className="title">Danh sách phân loại toàn hệ thống:</h2>
+                              <h2 className="title">Danh sách dịch vụ toàn hệ thống:</h2>
                               <div className="filter-group">
                                     <input
-                                          id="searchCategoryInput"
+                                          id="searchServicesInput"
                                           type="text"
                                           placeholder="Tìm kiếm phân loại..."
                                           value={searchTerm}
@@ -191,8 +260,35 @@ function ServicesCategory() {
                                           <option value="pending">Chờ duyệt</option>
                                           <option value="inactive">Bị khóa</option>
                                     </select>
+                                    <select
+                                          value={priceFilter}
+                                          onChange={(e) => {
+                                                setPriceFilter(e.target.value);
+                                                setCurrentPage(1);
+                                          }}
+                                    >
+                                          <option value="">Tất cả giá</option>
+                                          <option value="<200000">Dưới 200000</option>
+                                          <option value="200000-350000">Từ 200000 - 350000</option>
+                                          <option value=">350000">Trên 350000</option>
+                                    </select>
+
+                                    <select
+                                          value={categoryFilter}
+                                          onChange={(e) => {
+                                                setCategoryFilter(e.target.value);
+                                                setCurrentPage(1);
+                                          }}
+                                    >
+                                          <option value="">Tất cả phân loại</option>
+                                          {categories.map((cat) => (
+                                                <option key={cat.id} value={cat.id}>
+                                                      {cat.id}
+                                                </option>
+                                          ))}
+                                    </select>
                                     <button
-                                          className="btnAddCategory"
+                                          className="btnAdd"
                                           onClick={() => {
                                                 setMode("add");
                                           }}
@@ -204,38 +300,40 @@ function ServicesCategory() {
                               <table className="table table-hover bg-white rounded shadow-sm">
                                     <thead>
                                           <tr>
-                                                <th>Mã phân loại</th>
-                                                <th>Tên phân loại</th>
+                                                <th>Mã dịch vụ</th>
+                                                <th>Tên dịch vụ</th>
+                                                <th>Phân loại</th>
+                                                <th>Giá thành</th>
                                                 <th>Mô tả</th>
                                                 <th>Trạng thái</th>
-                                                <th>Số dịch vụ quản lý</th>
                                                 <th>Ngày tạo</th>
                                                 <th>Người tạo</th>
                                                 <th>Thao tác</th>
                                           </tr>
                                     </thead>
                                     <tbody>
-                                          {currentItems.map((cat, index) => (
+                                          {currentItems.map((svc, index) => (
                                                 <tr key={index} className="table-row">
-                                                      <td>{cat.id}</td>
-                                                      <td>{cat.name}</td>
-                                                      <td>{cat.description}</td>
+                                                      <td>{svc.id}</td>
+                                                      <td>{svc.name}</td>
+                                                      <td>{svc.categoryId}</td>
+                                                      <td>{svc.price}</td>
+                                                      <td>{svc.description}</td>
                                                       <td>
                                                             <span>
-                                                                  {cat.status === "active" ? "Hoạt động" : cat.status === "pending" ? "Chờ duyệt"
+                                                                  {svc.status === "active" ? "Hoạt động" : svc.status === "pending" ? "Chờ duyệt"
                                                                         : "Bị khóa"}
                                                             </span>
                                                       </td>
-                                                      <td>{cat.serviceCount}</td>
-                                                      <td>{cat.created}</td>
-                                                      <td>{cat.creator}</td>
+                                                      <td>{svc.created}</td>
+                                                      <td>{svc.creator}</td>
                                                       <td className="managerBtn">
                                                             <button
                                                                   className="btn btnView"
                                                                   onClick={() => {
                                                                         // setForm(acc);
                                                                         // Set value vào form
-                                                                        setValues(cat);
+                                                                        setValues(svc);
                                                                         setMode("view");
                                                                   }}
                                                             >
@@ -246,7 +344,7 @@ function ServicesCategory() {
                                                                   onClick={() => {
                                                                         // setForm(acc);
                                                                         // Set value vào form
-                                                                        setValues(cat);
+                                                                        setValues(svc);
                                                                         setMode("edit");
                                                                   }}
                                                             >
@@ -256,9 +354,9 @@ function ServicesCategory() {
                                                                   className="btn btn-delete"
                                                                   onClick={() => {
                                                                         if (window.confirm("Bạn có chắc chắn muốn xóa?")) {
-                                                                              axios.delete(`http://localhost:3001/servicesCategory/${cat.id}`)
+                                                                              axios.delete(`http://localhost:3001/servicesy/${svc.id}`)
                                                                                     .then(() => {
-                                                                                          setCategories(prev => prev.filter((c) => c.id !== c.id));
+                                                                                          setCategories(prev => prev.filter((sv) => sv.id !== sv.id));
                                                                                           alert("Xóa phân loại thành công!");
                                                                                     })
                                                                                     .catch(err => {
@@ -278,13 +376,14 @@ function ServicesCategory() {
                         </>
                   )}
                   {mode !== "list" && (
-                        <DetailCategory
+                        <DetailServices
                               methods={methods}
                               values={values}
                               errors={errors}
                               mode={mode}
                               handleClosedForm={handleClosedForm}
-                              handleAddNewOrChangeCategory={handleAddNewOrChangeCategory}
+                              handleAddNewOrChangeServices={handleAddNewOrChangeServices}
+                              categoryOptions={categories}
                         />
                   )}
                   {mode === "list" && (
@@ -319,4 +418,4 @@ function ServicesCategory() {
       );
 }
 
-export default ServicesCategory;
+export default Services;

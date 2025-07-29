@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
-import '../css/heading.css';
+import '../../css/heading.css';
 import { useNavigate } from "react-router-dom";
-import logo from '../assets/Logo_brand.png';
+import logo from '../../assets/Logo_brand.png';
 
 function Heading() {
       const navigate = useNavigate();

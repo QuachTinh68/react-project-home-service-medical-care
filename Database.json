@@ -257,7 +257,7 @@
       ]
     },
     {
-      "id": "USER8",
+      "id": "USER08",
       "name": "Nguyễn Văn H",
       "password": "123456",
       "email": "vanh@gmail.com",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "id": "USER1",
+      "id": "USER01",
       "name": "Ngân Lê",
       "password": "123456",
       "email": "nganle@gmail.com",
@@ -462,12 +462,242 @@
       "creator": "ADMIN1"
     }
   ],
-  "appointments": [
+  "medicalRecords": [
     {
-      "id": "AP001",
-      "userId": "admin1",
-      "serviceId": "DV01",
-      "date": "2025-08-01"
+      "id": "HS01",
+      "userId": "USER01",
+      "nhomMau": "A",
+      "tienSuBenh": "Không có dị ứng, bệnh nền",
+      "created": "2025-07-28",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "09:15:00 28/07/2025",
+          "action": "Tạo hồ sơ bệnh án"
+        }
+      ]
+    },
+    {
+      "id": "HS02",
+      "userId": "USER02",
+      "nhomMau": "B",
+      "tienSuBenh": "Tiểu đường type 2",
+      "created": "2025-07-20",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "10:30:12 10/07/2025",
+          "action": "Kiểm tra đường huyết định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS03",
+      "userId": "USER03",
+      "nhomMau": "AB",
+      "tienSuBenh": "Tăng huyết áp nhẹ",
+      "created": "2025-04-25",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "09:15:00 02/06/2025",
+          "action": "Theo dõi huyết áp định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS04",
+      "userId": "USER04",
+      "nhomMau": "O",
+      "tienSuBenh": "Hen phế quản từ nhỏ",
+      "created": "2025-03-10",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "08:42:57 27/07/2025",
+          "action": "Cấp thuốc hít định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS05",
+      "userId": "USER05",
+      "nhomMau": "A",
+      "tienSuBenh": "Viêm gan B đã điều trị ổn định",
+      "created": "2025-05-18",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "11:03:18 26/07/2025",
+          "action": "Xét nghiệm men gan định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS06",
+      "userId": "USER06",
+      "nhomMau": "AB-",
+      "tienSuBenh": "Rối loạn tiền đình",
+      "created": "2025-05-05",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "16:45:10 18/07/2025",
+          "action": "Điều trị chóng mặt và mất thăng bằng"
+        }
+      ]
+    },
+    {
+      "id": "HS07",
+      "userId": "USER07",
+      "nhomMau": "O",
+      "tienSuBenh": "Trầm cảm nhẹ",
+      "created": "2025-04-22",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "14:39:28 28/07/2025",
+          "action": "Tư vấn tâm lý và cấp thuốc"
+        }
+      ]
+    },
+    {
+      "id": "HS08",
+      "userId": "USER08",
+      "nhomMau": "AB+",
+      "tienSuBenh": "Thiếu máu nhẹ",
+      "created": "2025-04-01",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "17:15:30 28/07/2025",
+          "action": "Truyền sắt và theo dõi huyết sắc tố"
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "id": "HD01",
+      "staffId": "MS01",
+      "userId": "USER01",
+      "serviceId": "SVC01",
+      "tongTien": "200000",
+      "status": "pending",
+      "created": "2025-04-01",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD02",
+      "staffId": "MS02",
+      "userId": "USER01",
+      "serviceId": "SVC02",
+      "tongTien": "300000",
+      "status": "completed",
+      "created": "2025-04-02",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD03",
+      "staffId": "MS03",
+      "userId": "USER02",
+      "serviceId": "SVC03",
+      "tongTien": "150000",
+      "status": "pending",
+      "created": "2025-04-03",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD04",
+      "staffId": "MS04",
+      "userId": "USER03",
+      "serviceId": "SVC04",
+      "tongTien": "400000",
+      "status": "cancelled",
+      "created": "2025-04-04",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD05",
+      "staffId": "MS05",
+      "userId": "USER05",
+      "serviceId": "SVC05",
+      "tongTien": "250000",
+      "status": "refunded",
+      "created": "2025-04-05",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD06",
+      "staffId": "MS06",
+      "userId": "USER04",
+      "serviceId": "SVC01",
+      "tongTien": "180000",
+      "status": "pending",
+      "created": "2025-04-06",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD07",
+      "staffId": "MS07",
+      "userId": "USER02",
+      "serviceId": "SVC02",
+      "tongTien": "320000",
+      "status": "completed",
+      "created": "2025-04-07",
+      "creator": "ADMIN02"
+    },
+    {
+      "id": "HD08",
+      "staffId": "MS01",
+      "userId": "USER07",
+      "serviceId": "SVC03",
+      "tongTien": "280000",
+      "status": "pending",
+      "created": "2025-04-08",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD09",
+      "staffId": "MS02",
+      "userId": "USER08",
+      "serviceId": "SVC04",
+      "tongTien": "220000",
+      "status": "completed",
+      "created": "2025-04-09",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD10",
+      "staffId": "MS03",
+      "userId": "USER03",
+      "serviceId": "SVC05",
+      "tongTien": "260000",
+      "status": "cancelled",
+      "created": "2025-04-10",
+      "creator": "ADMIN02"
+    },
+    {
+      "id": "HD11",
+      "staffId": "MS04",
+      "userId": "USER01",
+      "serviceId": "SVC01",
+      "tongTien": "210000",
+      "status": "completed",
+      "created": "2025-04-11",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD12",
+      "staffId": "MS05",
+      "userId": "USER06",
+      "serviceId": "SVC02",
+      "tongTien": "230000",
+      "status": "pending",
+      "created": "2025-04-12",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD13",
+      "staffId": "MS03",
+      "userId": "USER01",
+      "serviceId": "SVC07",
+      "tongTien": 250000,
+      "status": "pending",
+      "created": "2025-07-29",
+      "creator": "ADMIN1"
     }
   ]
 }
