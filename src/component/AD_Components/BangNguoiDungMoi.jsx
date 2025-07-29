@@ -20,7 +20,6 @@ const BangNguoiDungMoi = () => (
                             <th>Email</th>
                             <th>Vai trò</th>
                             <th>Trạng thái</th>
-                            <th>Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -31,10 +30,6 @@ const BangNguoiDungMoi = () => (
                                 <td>{row.vaiTro}</td>
                                 <td>
                                     <span className={`badge ${row.trangThai === 'Hoạt động' ? 'bg-success' : row.trangThai === 'Chờ duyệt' ? 'bg-warning text-dark' : 'bg-secondary'}`}>{row.trangThai}</span>
-                                </td>
-                                <td>
-                                    <button className="btn btn-sm btn-outline-primary me-1">Xem</button>
-                                    <button className="btn btn-sm btn-outline-danger">Xóa</button>
                                 </td>
                             </tr>
                         ))}

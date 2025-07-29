@@ -1,9 +1,9 @@
 {
   "users": [
     {
-      "id": "ADMIN1",
+      "id": "ADMIN01",
       "name": "Nguyễn Văn A",
-      "password": "123456",
+      "password": "admin123",
       "email": "vana@gmail.com",
       "phone": "0901234567",
       "role": "admin",
@@ -19,6 +19,10 @@
         {
           "time": "2024-07-15 09:05",
           "action": "Cập nhật hồ sơ"
+        },
+        {
+          "time": "15:27:57 29/7/2025",
+          "action": "Đổi mật khẩu"
         }
       ]
     },
@@ -288,6 +292,24 @@
       "history": [
         {
           "time": "14:39:28 28/7/2025",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER09",
+      "name": "Người Vô Hình",
+      "dob": "2001-01-01",
+      "phone": "0912432122",
+      "address": "TP Hồ Chí Minh",
+      "email": "vohinh@gmail.com",
+      "password": "011223344",
+      "role": "customer",
+      "status": "active",
+      "created": "2025-07-29",
+      "history": [
+        {
+          "time": "14:21:53 29/7/2025",
           "action": "Tạo tài khoản"
         }
       ]

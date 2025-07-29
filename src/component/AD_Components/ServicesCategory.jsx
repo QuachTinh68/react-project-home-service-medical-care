@@ -152,7 +152,13 @@ function ServicesCategory() {
         resetForm();
         return;
     }
-
+    const handleClosedForm = () => {
+        setMode("list");
+        resetForm();
+    };
+    const goToPage = (pageNumber) => {
+        setCurrentPage(pageNumber);
+    };
     return (
         <main className="category-container">
             {mode === "list" && (
@@ -276,16 +282,6 @@ function ServicesCategory() {
                     mode={mode}
                     handleClosedForm={handleClosedForm}
                     handleAddNewOrChangeCategory={handleAddNewOrChangeCategory}
-                />
-            )}
-            {mode !== "list" && (
-                <DetailAccount
-                    methods={methods}
-                    values={values}
-                    errors={errors}
-                    mode={mode}
-                    handleClosedForm={handleClosedForm}
-                    handleAddNewOrChangeAccount={handleAddNewOrChangeAccount}
                 />
             )}
             {mode === "list" && (

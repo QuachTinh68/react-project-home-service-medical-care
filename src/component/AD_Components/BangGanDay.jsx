@@ -1,5 +1,5 @@
 import React from "react";
-import './dashboard_css/bang-gan-day.css';
+import '../../css/bang-gan-day.css';
 
 const BangGanDay = ({ nguoiDungMoi, lichHenSapToi, dichVuMoi }) => (
     <div className="row g-3 mb-4">

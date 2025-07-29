@@ -27,7 +27,7 @@ function SideBar() {
                 <NavLink to="/Invoices" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Quản lý hóa đơn</li>
                 </NavLink>
-                <NavLink to="/ThongKe" className={({ isActive }) => (isActive ? 'active' : '')}>
+                <NavLink to="/Dashboard" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Thống Kê</li>
                 </NavLink>
             </ul>
