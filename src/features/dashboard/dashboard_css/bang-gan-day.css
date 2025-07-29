@@ -1,0 +1,43 @@
+.bang-gan-day-card {
+  border-radius: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  min-height: 220px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 0;
+}
+.bang-gan-day-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.bang-gan-day-icon {
+  font-size: 2rem;
+  margin-right: 10px;
+}
+.bang-gan-day-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+.bang-gan-day-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.bang-gan-day-item {
+  padding: 10px 0 6px 0;
+  border-bottom: 1px solid #ececec;
+  background: transparent;
+}
+.bang-gan-day-item:last-child {
+  border-bottom: none;
+}
+.bang-gan-day-main {
+  font-weight: 500;
+  color: #222;
+}
+.bang-gan-day-sub {
+  color: #888;
+  font-size: 0.95em;
+} 
