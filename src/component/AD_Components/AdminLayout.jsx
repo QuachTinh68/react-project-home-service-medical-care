@@ -2,12 +2,12 @@ import React from "react";
 import TopBar from "./TopBar";
 import Heading from "./Heading";
 import SideBar from "./SideBar";
-import Footer from "./Footer";
+import Footer from "../Footer";
 import { Outlet } from "react-router-dom";
-import '../css/layout.css'
+import '../../css/layout.css'
 
 
-const Layout = () => {
+const AdminLayout = () => {
       return (
             <div className="layout">
                   <TopBar />
@@ -23,4 +23,4 @@ const Layout = () => {
       );
 }
 
-export default Layout;
+export default AdminLayout;

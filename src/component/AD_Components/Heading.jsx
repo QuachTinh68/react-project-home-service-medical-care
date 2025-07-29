@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
-import '../css/heading.css';
+import '../../css/heading.css';
 import { useNavigate } from "react-router-dom";
-import logo from '../assets/Logo_brand.png';
+import logo from '../../assets/Logo_brand.png';
 
 function Heading() {
       const navigate = useNavigate();
@@ -28,7 +28,7 @@ function Heading() {
             e.preventDefault();
             const confirmed = window.confirm("Bạn có chắc chắn muốn đăng xuất không?");
             if (confirmed) {
-                  navigate("/dangnhap");
+                  navigate("/Login");
             }
       };
 

@@ -1,0 +1,132 @@
+/* Reset CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  background-color: #cfeff3;
+}
+
+/* Container toàn bộ */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+  background-color: #cfeff3;
+}
+
+/* Logo */
+.logoLogin img {
+  width: 120px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+/* Tiêu đề trên form */
+.login-container h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #004d4d;
+}
+
+/* Box chứa form */
+.login-box {
+  background-color: #fff;
+  padding: 32px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* Tiêu đề trong form */
+.login-box h3 {
+  margin-bottom: 20px;
+  color: #006666;
+  font-size: 22px;
+}
+
+/* Label input */
+.login-box label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* Input */
+.login-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 18px;
+  font-size: 14px;
+  background-color: #f8f8f8;
+  transition: border 0.3s;
+}
+
+.login-box input:focus {
+  border-color: #0097a7;
+  outline: none;
+}
+
+/* Options */
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.login-options a {
+  color: #007c91;
+  text-decoration: none;
+}
+
+.login-options a:hover {
+  text-decoration: underline;
+}
+
+/* Button */
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  background-color: #0097a7;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-box button:hover {
+  background-color: #007882;
+}
+
+/* Thông báo lỗi */
+.error {
+  color: red;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #666;
+}

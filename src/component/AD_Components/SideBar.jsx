@@ -1,0 +1,38 @@
+import React from "react";
+import logo from '../../assets/Logo_brand.png';
+import '../../css/sidebar.css';
+import { NavLink } from 'react-router-dom';
+
+
+function SideBar() {
+    return (
+        <div className="sidebar">
+            <div className="sidebar-logo">
+                <img src={logo} alt="Logo" />
+                <span>ADMIN</span>
+            </div>
+            <ul>
+                <NavLink to="/Account" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Quản lý tài khoản</li>
+                </NavLink>
+                <NavLink to="/Services" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Quản lý dịch vụ</li>
+                </NavLink>
+                <NavLink to="/ServicesCategory" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Quản lý phân loại</li>
+                </NavLink>
+                <NavLink to="/MedicalRecord" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Hồ sơ bệnh án</li>
+                </NavLink>
+                <NavLink to="/Invoices" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Quản lý hóa đơn</li>
+                </NavLink>
+                <NavLink to="/ThongKe" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <li>Thống Kê</li>
+                </NavLink>
+            </ul>
+        </div>
+    );
+}
+
+export default SideBar;

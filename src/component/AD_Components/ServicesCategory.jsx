@@ -1,83 +1,66 @@
 import React, { useEffect, useState } from "react";
-import "../css/taikhoan.css";
-import DetailAccount from "./DetailAccount";
+import "../../css/Category.css";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { PHONE_REGEX } from "utils/constant";
 import axios from "axios";
+import DetailCategory from "./DetailCategory";
 
-const ACCOUNT_INITIAL_VALUES = {
+const SERVICECATEGORY_INITIAL_VALUES = {
     id: "",
     name: "",
-    email: "",
-    phone: "",
-    dob: "",
-    address: "",
-    role: "",
+    description: "",
     status: "active",
+    serviceCount: 0,
     created: "",
-    history: [],
+    creator: "",
 };
 
-const ValidateAccountSchema = Yup.object().shape({
-    name: Yup.string().required("Họ và tên không được để trống!!"),
-    email: Yup.string()
-        .email("Email không đúng định dạng!!")
-        .required("Email không được để trống!!"),
-    phone: Yup.string()
-        .required("Số điện thoại không được để trống!!")
-        .matches(PHONE_REGEX, "Số điện thoại không đúng định dạng!!"),
-    dob: Yup.string().required("Ngày tháng năm sinh không được để trống"),
-    address: Yup.string().required("Địa chỉ liên lạc không được để trống"),
-    role: Yup.string().required("Role không được để trống"),
+const ValidateCategorychema = Yup.object().shape({
+    name: Yup.string().required("Tên phân loại không được để trống!!"),
+    description: Yup.string().required("Mô tả không được để trống!!"),
 });
 
-const roleMap = {
-    admin: "Admin",
-    customer: "Khách hàng",
-    medicalstaff: "MedicalStaff",
-};
 
-
-function Account() {
+function ServicesCategory() {
     //gán data
-    const [accounts, setAccounts] = useState([]);
+    const [categories, setCategories] = useState([]);
+
+    //lưu data account đang đăng Nhập
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
     useEffect(() => {
-        axios.get("http://localhost:3001/users")
-            .then(res => setAccounts(res.data))
-            .catch(err => console.error("Lỗi tải danh sách tài khoản:", err));
+        axios.get("http://localhost:3001/servicesCategory")
+            .then(res => setCategories(res.data))
+            .catch(err => console.error("Lỗi tải danh sách phân loại:", err));
     }, []);
     //tạo state điều khiển
     const [mode, setMode] = useState("list"); // list | add | view | edit
     //generate tự động id
-    const generateUniqueId = (role) => {
-        let prefix =
-            role === "admin" ? "ADMIN" : role === "medicalstaff" ? "MS" : "USER";
+    const generateUniqueId = (categories) => {
         let index = 1;
         let newId = "";
         do {
-            newId = `${prefix}${index}`;
+            const paddedIndex = index.toString().padStart(2, "0");
+            newId = `CAT${paddedIndex}`;
             index++;
-        } while (accounts.some((acc) => acc.id === newId));
+        } while (categories.some((cat) => cat.id === newId));
         return newId;
     };
     //gán biến để filter và search
     const [searchTerm, setSearchTerm] = useState("");
-    const [filterRole, setFilterRole] = useState("");
     const [filterStatus, setFilterStatus] = useState("");
 
+
     // Lọc dữ liệu theo tìm kiếm và bộ lọc
-    const filteredAccounts = accounts.filter((acc) => {
+    const filteredCategories = categories.filter((cat) => {
         const lowerSearch = searchTerm.toLowerCase();
 
         const matchSearch =
-            acc.id.toLowerCase().startsWith(lowerSearch) ||
-            acc.name.toLowerCase().startsWith(lowerSearch);
-        const matchRole = filterRole === "" || acc.role === filterRole;
-        const matchStatus = filterStatus === "" || acc.status === filterStatus;
+            cat.id.toLowerCase().startsWith(lowerSearch) ||
+            cat.name.toLowerCase().startsWith(lowerSearch);
+        const matchStatus = filterStatus === "" || cat.status === filterStatus;
 
-        return matchSearch && matchRole && matchStatus;
+        return matchSearch && matchStatus;
     });
 
     //set page và số data phân trang
@@ -85,12 +68,12 @@ function Account() {
     const itemsPerPage = 10;
 
     // Tính tổng số trang
-    const totalPages = Math.ceil(filteredAccounts.length / itemsPerPage);
+    const totalPages = Math.ceil(filteredCategories.length / itemsPerPage);
 
     // Cắt dữ liệu theo trang
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    const currentItems = filteredAccounts.slice(
+    const currentItems = filteredCategories.slice(
         indexOfFirstItem,
         indexOfLastItem
     );
@@ -106,17 +89,17 @@ function Account() {
         validateField,
         ...methods
     } = useFormik({
-        initialValues: ACCOUNT_INITIAL_VALUES,
+        initialValues: SERVICECATEGORY_INITIAL_VALUES,
         onSubmit: async (values) => {
-            await handleAddNewOrChangeAccount(mode);
+            await handleAddNewOrChangeCategory(mode);
         },
-        validationSchema: ValidateAccountSchema,
+        validationSchema: ValidateCategorychema,
         validateOnChange: false,
     });
 
     //   Hàm validation khi nhấn lưu
-    const handleAddNewOrChangeAccount = async (action) => {
-        const { id, role } = values;
+    const handleAddNewOrChangeCategory = async (action) => {
+        const { id } = values;
         // validation form
         const isErrors = await validateForm();
         // Nếu có lỗi thì k làm gì
@@ -125,91 +108,67 @@ function Account() {
         }
         // Nếu acction là add
         if (action === "add") {
-            const newId = generateUniqueId(role);
+            const newId = generateUniqueId(categories);
             const created = new Date().toISOString().slice(0, 10);
 
-            const newAccount = {
+            const newCategories = {
                 ...values,
                 id: newId,
                 created,
-                status: values.status || "active", // đảm bảo không bị rỗng
-                history: [
-                    { time: new Date().toLocaleString("vi-VN"), action: "Tạo tài khoản" },
-                ],
+                creator: currentUser.id,
+                status: values.status || "active",
             };
 
-            axios.post("http://localhost:3001/users", newAccount)
+            axios.post("http://localhost:3001/servicesCategory", newCategories)
                 .then(res => {
-                    setAccounts(prev => [...prev, res.data]);
-                    alert("Thêm tài khoản thành công!");
+                    setCategories(prev => [...prev, res.data]);
+                    alert("Thêm phân loại thành công!");
                     setMode("list");
                     resetForm();
                 })
                 .catch(err => {
-                    console.error("Lỗi khi thêm tài khoản:", err);
-                    alert("Thêm tài khoản thất bại!");
+                    console.error("Lỗi khi thêm phân loại:", err);
+                    alert("Thêm phân loại thất bại!");
                 });
             setMode("list");
             resetForm();
             return;
         }
 
-        axios.put(`http://localhost:3001/users/${id}`, values)
+        axios.put(`http://localhost:3001/servicesCategory/${id}`, values)
             .then(res => {
-                setAccounts(prev =>
-                    prev.map(acc => (acc.id === id ? res.data : acc))
+                setCategories(prev =>
+                    prev.map(cat => (cat.id === id ? res.data : cat))
                 );
-                alert("Cập nhật tài khoản thành công!");
+                alert("Cập nhật phân loại thành công!");
                 setMode("list");
                 resetForm();
             })
             .catch(err => {
                 console.error("Lỗi khi cập nhật:", err);
-                alert("Cập nhật tài khoản thất bại!");
+                alert("Cập nhật phân loại thất bại!");
             });
-
         setMode("list");
         resetForm();
-    };
-
-    const handleClosedForm = () => {
-        setMode("list");
-        resetForm();
-    };
-
-    const goToPage = (pageNumber) => {
-        setCurrentPage(pageNumber);
-    };
+        return;
+    }
 
     return (
-        <main className="account-container">
+        <main className="category-container">
             {mode === "list" && (
                 <>
-                    <h2 className="title">Danh sách tài khoản toàn hệ thống:</h2>
+                    <h2 className="title">Danh sách phân loại toàn hệ thống:</h2>
                     <div className="filter-group">
                         <input
-                            id="searchUserInput"
+                            id="searchCategoryInput"
                             type="text"
-                            placeholder="Tìm kiếm tài khoản..."
+                            placeholder="Tìm kiếm phân loại..."
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
                                 setCurrentPage(1);
                             }}
                         />
-                        <select
-                            id="filterSelectRole"
-                            value={filterRole}
-                            onChange={(e) => {
-                                setFilterRole(e.target.value);
-                                setCurrentPage(1);
-                            }}
-                        >
-                            <option value="">Tất cả vai trò</option>
-                            <option value="admin">Admin</option>
-                            <option value="customer">Khách hàng</option>
-                            <option value="medicalstaff">MedicalStaff</option>
-                        </select>
                         <select
                             id="filterSelectStatus"
                             value={filterStatus}
@@ -220,10 +179,11 @@ function Account() {
                         >
                             <option value="">Tất cả trạng thái</option>
                             <option value="active">Hoạt động</option>
+                            <option value="pending">Chờ duyệt</option>
                             <option value="inactive">Bị khóa</option>
                         </select>
                         <button
-                            className="btn-add"
+                            className="btnAddCategory"
                             onClick={() => {
                                 setMode("add");
                             }}
@@ -235,39 +195,38 @@ function Account() {
                     <table className="table table-hover bg-white rounded shadow-sm">
                         <thead>
                             <tr>
-                                <th>Mã</th>
-                                <th>Họ tên</th>
-                                <th>Email</th>
-                                <th>Vai trò</th>
+                                <th>Mã phân loại</th>
+                                <th>Tên phân loại</th>
+                                <th>Mô tả</th>
                                 <th>Trạng thái</th>
+                                <th>Số dịch vụ quản lý</th>
+                                <th>Ngày tạo</th>
+                                <th>Người tạo</th>
                                 <th>Thao tác</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {currentItems.map((acc, index) => (
+                            {currentItems.map((cat, index) => (
                                 <tr key={index} className="table-row">
-                                    <td>{acc.id}</td>
-                                    <td>{acc.name}</td>
-                                    <td>{acc.email}</td>
-                                    <td>{roleMap[acc.role]}</td>
+                                    <td>{cat.id}</td>
+                                    <td>{cat.name}</td>
+                                    <td>{cat.description}</td>
                                     <td>
                                         <span>
-                                            <i
-                                                className={`fa-solid ${acc.status === "active"
-                                                    ? "fa-circle-check"
-                                                    : "fa-circle-xmark"
-                                                    }`}
-                                            ></i>
-                                            {acc.status === "active" ? "Hoạt động" : "Bị khóa"}
+                                            {cat.status === "active" ? "Hoạt động" : cat.status === "pending" ? "Chờ duyệt"
+                                                : "Bị khóa"}
                                         </span>
                                     </td>
-                                    <td>
+                                    <td>{cat.serviceCount}</td>
+                                    <td>{cat.created}</td>
+                                    <td>{cat.creator}</td>
+                                    <td className="managerBtn">
                                         <button
                                             className="btn btnView"
                                             onClick={() => {
                                                 // setForm(acc);
                                                 // Set value vào form
-                                                setValues(acc);
+                                                setValues(cat);
                                                 setMode("view");
                                             }}
                                         >
@@ -278,7 +237,7 @@ function Account() {
                                             onClick={() => {
                                                 // setForm(acc);
                                                 // Set value vào form
-                                                setValues(acc);
+                                                setValues(cat);
                                                 setMode("edit");
                                             }}
                                         >
@@ -288,14 +247,14 @@ function Account() {
                                             className="btn btn-delete"
                                             onClick={() => {
                                                 if (window.confirm("Bạn có chắc chắn muốn xóa?")) {
-                                                    axios.delete(`http://localhost:3001/users/${acc.id}`)
+                                                    axios.delete(`http://localhost:3001/servicesCategory/${cat.id}`)
                                                         .then(() => {
-                                                            setAccounts(prev => prev.filter((a) => a.id !== acc.id));
-                                                            alert("Xóa tài khoản thành công!");
+                                                            setCategories(prev => prev.filter((c) => c.id !== c.id));
+                                                            alert("Xóa phân loại thành công!");
                                                         })
                                                         .catch(err => {
                                                             console.error("Lỗi xóa:", err);
-                                                            alert("Xóa tài khoản thất bại!");
+                                                            alert("Xóa phân loại thất bại!");
                                                         });
                                                 }
                                             }}
@@ -308,6 +267,16 @@ function Account() {
                         </tbody>
                     </table>
                 </>
+            )}
+            {mode !== "list" && (
+                <DetailCategory
+                    methods={methods}
+                    values={values}
+                    errors={errors}
+                    mode={mode}
+                    handleClosedForm={handleClosedForm}
+                    handleAddNewOrChangeCategory={handleAddNewOrChangeCategory}
+                />
             )}
             {mode !== "list" && (
                 <DetailAccount
@@ -351,4 +320,4 @@ function Account() {
     );
 }
 
-export default Account;
+export default ServicesCategory;

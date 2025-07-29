@@ -3,6 +3,7 @@
     {
       "id": "ADMIN1",
       "name": "Nguyễn Văn A",
+      "password": "123456",
       "email": "vana@gmail.com",
       "phone": "0901234567",
       "role": "admin",
@@ -24,6 +25,7 @@
     {
       "id": "USER02",
       "name": "Trần Thị B",
+      "password": "123456",
       "email": "thib@gmail.com",
       "phone": "0902345678",
       "role": "customer",
@@ -41,6 +43,7 @@
     {
       "id": "MS01",
       "name": "Bác sĩ Demo 1",
+      "password": "123456",
       "email": "doctor1@demo.com",
       "phone": "0903456789",
       "role": "medicalstaff",
@@ -58,6 +61,7 @@
     {
       "id": "USER03",
       "name": "Lê Văn C",
+      "password": "123456",
       "email": "levanc@gmail.com",
       "phone": "0904567890",
       "role": "customer",
@@ -75,6 +79,7 @@
     {
       "id": "USER04",
       "name": "Ngô Văn D",
+      "password": "123456",
       "email": "ngovand@gmail.com",
       "phone": "0905678901",
       "role": "customer",
@@ -92,6 +97,7 @@
     {
       "id": "USER05",
       "name": "Phạm Thị E",
+      "password": "123456",
       "email": "phamthe@gmail.com",
       "phone": "0906789012",
       "role": "customer",
@@ -109,6 +115,7 @@
     {
       "id": "USER06",
       "name": "Trần Văn F",
+      "password": "123456",
       "email": "tranvanf@gmail.com",
       "phone": "0907890123",
       "role": "customer",
@@ -126,6 +133,7 @@
     {
       "id": "USER07",
       "name": "Lê Thị G",
+      "password": "123456",
       "email": "lethig@gmail.com",
       "phone": "0908901234",
       "role": "customer",
@@ -143,6 +151,7 @@
     {
       "id": "MS02",
       "name": "Bác sĩ Demo 2",
+      "password": "123456",
       "email": "doctor2@demo.com",
       "phone": "0909012345",
       "role": "medicalstaff",
@@ -160,6 +169,7 @@
     {
       "id": "MS03",
       "name": "Bác sĩ Demo 3",
+      "password": "123456",
       "email": "doctor3@demo.com",
       "phone": "0910123456",
       "role": "medicalstaff",
@@ -177,6 +187,7 @@
     {
       "id": "MS04",
       "name": "Bác sĩ Demo 4",
+      "password": "123456",
       "email": "doctor4@demo.com",
       "phone": "0911234567",
       "role": "medicalstaff",
@@ -194,6 +205,7 @@
     {
       "id": "MS05",
       "name": "Bác sĩ Demo 5",
+      "password": "123456",
       "email": "doctor5@demo.com",
       "phone": "0912345678",
       "role": "medicalstaff",
@@ -211,6 +223,7 @@
     {
       "id": "MS06",
       "name": "Bác sĩ Demo 6",
+      "password": "123456",
       "email": "doctor6@demo.com",
       "phone": "0913456789",
       "role": "medicalstaff",
@@ -228,6 +241,7 @@
     {
       "id": "MS07",
       "name": "Bác sĩ Demo 7",
+      "password": "123456",
       "email": "doctor7@demo.com",
       "phone": "0914567890",
       "role": "medicalstaff",
@@ -243,8 +257,9 @@
       ]
     },
     {
-      "id": "USER8",
+      "id": "USER08",
       "name": "Nguyễn Văn H",
+      "password": "123456",
       "email": "vanh@gmail.com",
       "phone": "0915678901",
       "role": "customer",
@@ -260,8 +275,9 @@
       ]
     },
     {
-      "id": "USER1",
+      "id": "USER01",
       "name": "Ngân Lê",
+      "password": "123456",
       "email": "nganle@gmail.com",
       "phone": "0912345625",
       "dob": "2004-09-29",
@@ -279,17 +295,409 @@
   ],
   "services": [
     {
-      "id": "DV01",
-      "name": "Khám tổng quát",
-      "price": 150000
+      "id": "SVC01",
+      "name": "Khám sức khỏe tổng quát",
+      "categoryId": "CAT01",
+      "price": 200000,
+      "description": "Kiểm tra tổng quát toàn bộ cơ thể.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
+    },
+    {
+      "id": "SVC02",
+      "name": "Khám sức khỏe doanh nghiệp",
+      "categoryId": "CAT01",
+      "price": 500000,
+      "description": "Gói khám cho nhân viên công ty, tổ chức.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
+    },
+    {
+      "id": "SVC03",
+      "name": "Khám tại nhà cho người già",
+      "categoryId": "CAT01",
+      "price": 400000,
+      "description": "Khám tổng quát tại nhà cho người cao tuổi.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
+    },
+    {
+      "id": "SVC04",
+      "name": "Xét nghiệm máu",
+      "categoryId": "CAT02",
+      "price": 200000,
+      "description": "Xét nghiệm máu định kỳ, nhanh chóng và chính xác.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "MS01"
+    },
+    {
+      "id": "SVC05",
+      "name": "Xét nghiệm nước tiểu",
+      "categoryId": "CAT02",
+      "price": 180000,
+      "description": "Phát hiện các bệnh lý qua phân tích nước tiểu.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "MS01"
+    },
+    {
+      "id": "SVC06",
+      "name": "Xét nghiệm đường huyết",
+      "categoryId": "CAT02",
+      "price": 150000,
+      "description": "Kiểm tra lượng đường huyết trong máu.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "MS01"
+    },
+    {
+      "id": "SVC07",
+      "name": "Tư vấn tâm lý cá nhân",
+      "categoryId": "CAT03",
+      "price": 250000,
+      "description": "Giải quyết các vấn đề tâm lý cá nhân.",
+      "status": "pending",
+      "created": "2025-07-28",
+      "creator": "MS01"
+    },
+    {
+      "id": "SVC08",
+      "name": "Tư vấn tâm lý gia đình",
+      "categoryId": "CAT03",
+      "price": 300000,
+      "description": "Hỗ trợ giải quyết xung đột gia đình.",
+      "status": "pending",
+      "created": "2025-07-28",
+      "creator": "MS01"
+    },
+    {
+      "id": "SVC09",
+      "name": "Phục hồi sau đột quỵ",
+      "categoryId": "CAT04",
+      "price": 600000,
+      "description": "Dịch vụ phục hồi chức năng sau tai biến mạch máu não.",
+      "status": "inactive",
+      "created": "2025-07-28",
+      "creator": "MS02"
+    },
+    {
+      "id": "SVC10",
+      "name": "Vật lý trị liệu tại nhà",
+      "categoryId": "CAT04",
+      "price": 450000,
+      "description": "Trị liệu phục hồi cơ và xương tại nhà.",
+      "status": "inactive",
+      "created": "2025-07-28",
+      "creator": "MS02"
+    },
+    {
+      "id": "SVC11",
+      "name": "Chăm sóc thai kỳ",
+      "categoryId": "CAT05",
+      "price": 500000,
+      "description": "Chăm sóc và tư vấn trong suốt thai kỳ.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
+    },
+    {
+      "id": "SVC12",
+      "name": "Tư vấn dinh dưỡng cho mẹ bầu",
+      "categoryId": "CAT05",
+      "price": 300000,
+      "description": "Tư vấn chế độ ăn uống cho mẹ và bé.",
+      "status": "active",
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
     }
   ],
-  "appointments": [
+  "servicesCategory": [
     {
-      "id": "AP001",
-      "userId": "admin1",
-      "serviceId": "DV01",
-      "date": "2025-08-01"
+      "id": "CAT01",
+      "name": "Khám tổng quát",
+      "description": "Các dịch vụ khám sức khỏe định kỳ và tổng quát.",
+      "status": "active",
+      "serviceCount": 3,
+      "created": "2024-06-01",
+      "creator": "ADMIN1"
+    },
+    {
+      "id": "CAT02",
+      "name": "Xét nghiệm",
+      "description": "Dịch vụ xét nghiệm máu, nước tiểu, và các chỉ số sinh học.",
+      "status": "active",
+      "serviceCount": 3,
+      "created": "2024-06-10",
+      "creator": "MS01"
+    },
+    {
+      "id": "CAT03",
+      "name": "Tư vấn tâm lý",
+      "description": "Dịch vụ tư vấn tâm lý cá nhân và gia đình.",
+      "status": "pending",
+      "serviceCount": 3,
+      "created": "2024-06-15",
+      "creator": "MS01"
+    },
+    {
+      "id": "CAT04",
+      "name": "Phục hồi chức năng",
+      "description": "Dịch vụ hỗ trợ phục hồi chức năng sức khỏe cá nhân và gia đình.",
+      "status": "inactive",
+      "serviceCount": 3,
+      "created": "2024-07-25",
+      "creator": "MS02"
+    },
+    {
+      "id": "CAT05",
+      "name": "Chăm Sóc Mẹ Bầu",
+      "description": "Dịch vụ chăm sóc từ A đến Z cho mẹ bầu ",
+      "status": "active",
+      "serviceCount": 2,
+      "created": "2025-07-28",
+      "creator": "ADMIN1"
+    }
+  ],
+  "medicalRecords": [
+    {
+      "id": "HS01",
+      "userId": "USER01",
+      "nhomMau": "A",
+      "tienSuBenh": "Không có dị ứng, bệnh nền",
+      "created": "2025-07-28",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "09:15:00 28/07/2025",
+          "action": "Tạo hồ sơ bệnh án"
+        }
+      ]
+    },
+    {
+      "id": "HS02",
+      "userId": "USER02",
+      "nhomMau": "B",
+      "tienSuBenh": "Tiểu đường type 2",
+      "created": "2025-07-20",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "10:30:12 10/07/2025",
+          "action": "Kiểm tra đường huyết định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS03",
+      "userId": "USER03",
+      "nhomMau": "AB",
+      "tienSuBenh": "Tăng huyết áp nhẹ",
+      "created": "2025-04-25",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "09:15:00 02/06/2025",
+          "action": "Theo dõi huyết áp định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS04",
+      "userId": "USER04",
+      "nhomMau": "O",
+      "tienSuBenh": "Hen phế quản từ nhỏ",
+      "created": "2025-03-10",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "08:42:57 27/07/2025",
+          "action": "Cấp thuốc hít định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS05",
+      "userId": "USER05",
+      "nhomMau": "A",
+      "tienSuBenh": "Viêm gan B đã điều trị ổn định",
+      "created": "2025-05-18",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "11:03:18 26/07/2025",
+          "action": "Xét nghiệm men gan định kỳ"
+        }
+      ]
+    },
+    {
+      "id": "HS06",
+      "userId": "USER06",
+      "nhomMau": "AB-",
+      "tienSuBenh": "Rối loạn tiền đình",
+      "created": "2025-05-05",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "16:45:10 18/07/2025",
+          "action": "Điều trị chóng mặt và mất thăng bằng"
+        }
+      ]
+    },
+    {
+      "id": "HS07",
+      "userId": "USER07",
+      "nhomMau": "O",
+      "tienSuBenh": "Trầm cảm nhẹ",
+      "created": "2025-04-22",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "14:39:28 28/07/2025",
+          "action": "Tư vấn tâm lý và cấp thuốc"
+        }
+      ]
+    },
+    {
+      "id": "HS08",
+      "userId": "USER08",
+      "nhomMau": "AB+",
+      "tienSuBenh": "Thiếu máu nhẹ",
+      "created": "2025-04-01",
+      "lanCapNhatGanNhat": [
+        {
+          "time": "17:15:30 28/07/2025",
+          "action": "Truyền sắt và theo dõi huyết sắc tố"
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "id": "HD01",
+      "staffId": "MS01",
+      "userId": "USER01",
+      "serviceId": "SVC01",
+      "tongTien": "200000",
+      "status": "pending",
+      "created": "2025-04-01",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD02",
+      "staffId": "MS02",
+      "userId": "USER01",
+      "serviceId": "SVC02",
+      "tongTien": "300000",
+      "status": "completed",
+      "created": "2025-04-02",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD03",
+      "staffId": "MS03",
+      "userId": "USER02",
+      "serviceId": "SVC03",
+      "tongTien": "150000",
+      "status": "pending",
+      "created": "2025-04-03",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD04",
+      "staffId": "MS04",
+      "userId": "USER03",
+      "serviceId": "SVC04",
+      "tongTien": "400000",
+      "status": "cancelled",
+      "created": "2025-04-04",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD05",
+      "staffId": "MS05",
+      "userId": "USER05",
+      "serviceId": "SVC05",
+      "tongTien": "250000",
+      "status": "refunded",
+      "created": "2025-04-05",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD06",
+      "staffId": "MS06",
+      "userId": "USER04",
+      "serviceId": "SVC01",
+      "tongTien": "180000",
+      "status": "pending",
+      "created": "2025-04-06",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD07",
+      "staffId": "MS07",
+      "userId": "USER02",
+      "serviceId": "SVC02",
+      "tongTien": "320000",
+      "status": "completed",
+      "created": "2025-04-07",
+      "creator": "ADMIN02"
+    },
+    {
+      "id": "HD08",
+      "staffId": "MS01",
+      "userId": "USER07",
+      "serviceId": "SVC03",
+      "tongTien": "280000",
+      "status": "pending",
+      "created": "2025-04-08",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD09",
+      "staffId": "MS02",
+      "userId": "USER08",
+      "serviceId": "SVC04",
+      "tongTien": "220000",
+      "status": "completed",
+      "created": "2025-04-09",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD10",
+      "staffId": "MS03",
+      "userId": "USER03",
+      "serviceId": "SVC05",
+      "tongTien": "260000",
+      "status": "cancelled",
+      "created": "2025-04-10",
+      "creator": "ADMIN02"
+    },
+    {
+      "id": "HD11",
+      "staffId": "MS04",
+      "userId": "USER01",
+      "serviceId": "SVC01",
+      "tongTien": "210000",
+      "status": "completed",
+      "created": "2025-04-11",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD12",
+      "staffId": "MS05",
+      "userId": "USER06",
+      "serviceId": "SVC02",
+      "tongTien": "230000",
+      "status": "pending",
+      "created": "2025-04-12",
+      "creator": "ADMIN01"
+    },
+    {
+      "id": "HD13",
+      "staffId": "MS03",
+      "userId": "USER01",
+      "serviceId": "SVC07",
+      "tongTien": 250000,
+      "status": "pending",
+      "created": "2025-07-29",
+      "creator": "ADMIN1"
     }
   ]
 }
