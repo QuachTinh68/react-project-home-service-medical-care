@@ -1,0 +1,72 @@
+.tong-quan-container {
+  padding: 24px;
+  background: #f7fafd;
+}
+.the-thong-ke-nhanh {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.the-nhanh {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 20px 32px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  font-weight: 500;
+}
+.bieu-do-tong-quan {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.bieu-do {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.tong-quan-duoi {
+  display: flex;
+  gap: 24px;
+}
+.bang-gan-day {
+  flex: 2;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 16px;
+}
+.bang {
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.bang-thong-bao {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 16px;
+  margin-left: 0;
+}
+.thong-bao {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+.thong-bao.canh-bao {
+  color: #e74c3c;
+}
+.thong-bao.nhac-nho {
+  color: #2980b9;
+} 
