@@ -2,9 +2,9 @@
   "users": [
     {
       "id": "ADMIN01",
-      "name": "Nguyễn Văn A",
-      "password": "admin123",
-      "email": "vana@gmail.com",
+      "name": "Nguyễn Văn An",
+      "password": "admin299",
+      "email": "hodanglengan2909@gmail.com",
       "phone": "0901234567",
       "role": "admin",
       "dob": "1990-01-01",
@@ -23,6 +23,18 @@
         {
           "time": "15:27:57 29/7/2025",
           "action": "Đổi mật khẩu"
+        },
+        {
+          "time": "11:47:43 30/7/2025",
+          "action": "Cập nhật tài khoản"
+        },
+        {
+          "time": "11:52:48 30/7/2025",
+          "action": "Cập nhật tài khoản"
+        },
+        {
+          "time": "13:00:29 30/7/2025",
+          "action": "Đặt lại mật khẩu"
         }
       ]
     },

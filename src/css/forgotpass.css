@@ -1,0 +1,88 @@
+
+html, body {
+  height: 100%;
+}
+
+.forgot-password-container {
+  min-height: 100vh;
+  background-color: #cfeff3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.forgot-password-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  padding: 40px 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  margin: 40px auto;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.forgot-password-form h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: var(--color-xanh-dam-1-nua);
+  text-align: center;
+}
+
+.forgot-password-form p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.forgot-password-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.forgot-password-form label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.forgot-password-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.forgot-password-form input:focus {
+  border-color: var(--color-xanh-nhat);
+}
+
+.forgot-password-form button {
+  background-color: var(--color-xanh-nhat);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.forgot-password-form button:hover {
+  background-color: var(--color-xanh-dam-1-nua);
+}
+
+.forgot-password-form .error {
+  color: red;
+  font-size: 13px;
+  text-align: center;
+}

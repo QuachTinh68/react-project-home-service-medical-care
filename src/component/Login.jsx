@@ -21,6 +21,7 @@ function Login() {
 
             if (user) {
                 localStorage.setItem("currentUser", JSON.stringify(user));
+                localStorage.setItem("userId", user.id);
                 if (user.role === "admin") navigate("/Account");
                 else if (user.role === "customer") navigate("/customer");
                 else if (user.role === "medicalstaff") navigate("/staff");
@@ -60,7 +61,7 @@ function Login() {
                     />
                     <div className="login-options">
                         <Link to="/Register">Chưa có tài khoản?</Link>
-                        <Link to="/forgot-password">Quên mật khẩu?</Link>
+                        <Link to="/ForgotPassword">Quên mật khẩu?</Link>
                     </div>
                     <button type="submit">Đăng Nhập</button>
                 </form>

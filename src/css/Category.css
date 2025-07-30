@@ -116,11 +116,11 @@ th {
 }
 
 table tbody tr:nth-child(even) {
-  background-color: #defffe;
+  background-color: #defffe !important;
 }
 
 table tbody tr:nth-child(odd) {
-  background-color: #ffffff;
+  background-color: #ffffff !important;
 }
 
 table tbody tr:hover {
@@ -188,7 +188,8 @@ tbody tr:hover {
 .btnView:hover,
 .btnSave:hover,
 .btnConfirm:hover {
-  background-color: var(--color-xanh-dam-1-nua);
+  background-color: var(--color-xanh-nhat);
+  color: white;
 }
 
 .btn-delete:hover {
@@ -211,6 +212,7 @@ tbody tr:hover {
   color: white;
   padding: 10px 50px;
   border-radius: 20px;
+   font-size: small;
   font-weight: bold;
   margin-right: 20px;
   border-width: 0;
@@ -223,6 +225,7 @@ tbody tr:hover {
 
 .btnAdd:hover {
   background-color: var(--color-xanh-dam-1-nua);
+  color: white;
 }
 
 /* css thêm, sửa, xóa form */

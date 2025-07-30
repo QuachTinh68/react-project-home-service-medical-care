@@ -217,6 +217,7 @@ tbody tr:hover {
   color: white;
   padding: 10px 50px;
   border-radius: 20px;
+  font-size: small;
   font-weight: bold;
   margin-right: 20px;
   border-width: 0;

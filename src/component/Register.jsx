@@ -95,7 +95,11 @@ function Register() {
         }
     }, [existingUsers]);
 
-    return <RegisterForm formik={formik} errors={formik.errors} />;
+    return (
+        <div className="container-register">
+            <RegisterForm formik={formik} errors={formik.errors} />
+        </div>
+    );
 }
 
 export default Register;

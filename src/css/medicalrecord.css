@@ -216,6 +216,7 @@ tbody tr:hover {
   background-color: var(--color-xanh-nhat);
   color: white;
   padding: 10px 50px;
+   font-size: small;
   border-radius: 20px;
   font-weight: bold;
   margin-right: 20px;

@@ -31,7 +31,6 @@ body {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 20px;
 }
 
 .heading-ngang .logo {
@@ -39,6 +38,7 @@ body {
       align-items: center;
       color: white;
       margin-left: 70px;
+      padding: 10px 20px
 }
 
 .heading-ngang .logo img {
