@@ -172,15 +172,13 @@ tbody tr:hover {
   background-color: var(--color-xanh-dam-1-nua);
   color: white;
   margin-right: 5px;
-  padding: 10px 10px;
-  padding: 8px 20px;
+  padding: 8px 20px !important;
 }
 .btn-edit {
   background-color: var(--color-xanh-nhat);
   color: white;
   margin-right: 5px;
-  padding: 10px 10px;
-  padding: 8px 20px;
+  padding: 8px 20px !important;
 }
 
 .btn-delete,
