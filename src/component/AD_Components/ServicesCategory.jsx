@@ -26,7 +26,7 @@ function ServicesCategory() {
     const [categories, setCategories] = useState([]);
 
     //lưu data account đang đăng Nhập
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const user = JSON.parse(localStorage.getItem("user"));
 
     useEffect(() => {
         axios.get("http://localhost:3001/servicesCategory")
@@ -115,7 +115,7 @@ function ServicesCategory() {
                 ...values,
                 id: newId,
                 created,
-                creator: currentUser.id,
+                creator: user.id,
                 status: values.status || "active",
             };
 

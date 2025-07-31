@@ -6,6 +6,7 @@
       "password": "admin299",
       "email": "hodanglengan2909@gmail.com",
       "phone": "0901234567",
+      "username": "admin01",
       "role": "admin",
       "dob": "1990-01-01",
       "address": "123 Đường A, Quận 1, TP.HCM",
@@ -41,6 +42,7 @@
     {
       "id": "USER02",
       "name": "Trần Thị B",
+      "username": "bebongbay",
       "password": "123456",
       "email": "thib@gmail.com",
       "phone": "0902345678",
@@ -59,6 +61,7 @@
     {
       "id": "MS01",
       "name": "Bác sĩ Demo 1",
+      "username": "staff01",
       "password": "123456",
       "email": "doctor1@demo.com",
       "phone": "0903456789",
@@ -77,6 +80,7 @@
     {
       "id": "USER03",
       "name": "Lê Văn C",
+      "username": "vanc",
       "password": "123456",
       "email": "levanc@gmail.com",
       "phone": "0904567890",
@@ -95,6 +99,7 @@
     {
       "id": "USER04",
       "name": "Ngô Văn D",
+      "username": "hacker",
       "password": "123456",
       "email": "ngovand@gmail.com",
       "phone": "0905678901",
@@ -113,6 +118,7 @@
     {
       "id": "USER05",
       "name": "Phạm Thị E",
+      "username": "phamthie",
       "password": "123456",
       "email": "phamthe@gmail.com",
       "phone": "0906789012",
@@ -131,6 +137,7 @@
     {
       "id": "USER06",
       "name": "Trần Văn F",
+      "username": "ftran",
       "password": "123456",
       "email": "tranvanf@gmail.com",
       "phone": "0907890123",
@@ -149,6 +156,7 @@
     {
       "id": "USER07",
       "name": "Lê Thị G",
+      "username": "thig",
       "password": "123456",
       "email": "lethig@gmail.com",
       "phone": "0908901234",
@@ -167,6 +175,7 @@
     {
       "id": "MS02",
       "name": "Bác sĩ Demo 2",
+      "username": "staff02",
       "password": "123456",
       "email": "doctor2@demo.com",
       "phone": "0909012345",
@@ -185,6 +194,7 @@
     {
       "id": "MS03",
       "name": "Bác sĩ Demo 3",
+      "username": "staff03",
       "password": "123456",
       "email": "doctor3@demo.com",
       "phone": "0910123456",
@@ -203,6 +213,7 @@
     {
       "id": "MS04",
       "name": "Bác sĩ Demo 4",
+      "username": "staff04",
       "password": "123456",
       "email": "doctor4@demo.com",
       "phone": "0911234567",
@@ -221,6 +232,7 @@
     {
       "id": "MS05",
       "name": "Bác sĩ Demo 5",
+      "username": "staff05",
       "password": "123456",
       "email": "doctor5@demo.com",
       "phone": "0912345678",
@@ -239,6 +251,7 @@
     {
       "id": "MS06",
       "name": "Bác sĩ Demo 6",
+      "username": "staff06",
       "password": "123456",
       "email": "doctor6@demo.com",
       "phone": "0913456789",
@@ -257,6 +270,7 @@
     {
       "id": "MS07",
       "name": "Bác sĩ Demo 7",
+      "username": "staff07",
       "password": "123456",
       "email": "doctor7@demo.com",
       "phone": "0914567890",
@@ -275,6 +289,7 @@
     {
       "id": "USER08",
       "name": "Nguyễn Văn H",
+      "username": "hahaha",
       "password": "123456",
       "email": "vanh@gmail.com",
       "phone": "0915678901",
@@ -293,6 +308,7 @@
     {
       "id": "USER01",
       "name": "Ngân Lê",
+      "username": "nganle299",
       "password": "123456",
       "email": "nganle@gmail.com",
       "phone": "0912345625",
@@ -311,6 +327,7 @@
     {
       "id": "USER09",
       "name": "Người Vô Hình",
+      "username": "kevohinh",
       "dob": "2001-01-01",
       "phone": "0912432122",
       "address": "TP Hồ Chí Minh",
@@ -322,6 +339,25 @@
       "history": [
         {
           "time": "14:21:53 29/7/2025",
+          "action": "Tạo tài khoản"
+        }
+      ]
+    },
+    {
+      "id": "USER10",
+      "name": "Dương Domic",
+      "username": "duongdomic",
+      "dob": "2001-01-01",
+      "phone": "0879345625",
+      "address": "Thủ Đô Hà Nội",
+      "email": "duongdomic@gmail.com",
+      "password": "duong01",
+      "role": "customer",
+      "status": "active",
+      "created": "2025-07-31",
+      "history": [
+        {
+          "time": "22:14:04 31/7/2025",
           "action": "Tạo tài khoản"
         }
       ]

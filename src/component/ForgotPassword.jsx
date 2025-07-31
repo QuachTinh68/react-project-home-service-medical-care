@@ -9,7 +9,7 @@ import "../css/forgotpass.css"
 
 function ForgotPassword() {
     const [step, setStep] = useState(1);
-    const [userid, setUserId] = useState("");
+    const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [otp, setOtp] = useState("");
     const [generatedOtp, setGeneratedOtp] = useState("");
@@ -25,7 +25,7 @@ function ForgotPassword() {
         try {
             const res = await axios.get("http://localhost:3001/users");
             const user = res.data.find(
-                (u) => u.id.trim().toLowerCase() === userid.trim().toLowerCase() &&
+                (u) => u.username.trim().toLowerCase() === username.trim().toLowerCase() &&
                     u.email.trim().toLowerCase() === email.trim().toLowerCase()
             );
 
@@ -89,9 +89,9 @@ function ForgotPassword() {
             <div className="forgot-password-form">
                 {step === 1 && (
                     <Step1_EmailForm
-                        userid={userid}
+                        username={username}
                         email={email}
-                        setUserId={setUserId}
+                        setUsername={setUsername}
                         setEmail={setEmail}
                         handleSubmit={handleCheckAccount}
                         error={error}

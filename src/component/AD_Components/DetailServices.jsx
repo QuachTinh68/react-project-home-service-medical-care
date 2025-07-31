@@ -62,7 +62,7 @@ const DetailServices = (props) => {
                         className={classNames({ error: !!errors["price"] })}
                         name="price"
                         type="number"
-                        value={values.price}
+                        value={(values.price).toLocaleString()}
                         onChange={formik.handleChange}
                         disabled={mode === "view"}
                         placeholder="Giá dịch vụ"

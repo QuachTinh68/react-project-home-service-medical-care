@@ -177,7 +177,6 @@ function Invoices() {
                 });
         }
     };
-
     //switch status 
     const getStatusLabel = (status) => {
         switch (status) {
@@ -187,6 +186,7 @@ function Invoices() {
             default: return "Đã hủy";
         }
     };
+    //hàm đóng form
     const handleClosedForm = () => {
         setMode("list");
         resetForm();

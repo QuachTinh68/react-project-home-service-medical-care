@@ -10,6 +10,7 @@ import "../css/register.css"
 const REGISTER_INITIAL_VALUES = {
     id: "",
     name: "",
+    username: "",
     dob: "",
     phone: "",
     address: "",
@@ -19,6 +20,7 @@ const REGISTER_INITIAL_VALUES = {
 
 const ValidateAccountSchema = Yup.object().shape({
     name: Yup.string().required("Họ và tên không được để trống!!"),
+    username: Yup.string().required("Tên đăng nhập không được để trống!!"),
     email: Yup.string()
         .email("Email không đúng định dạng!!")
         .required("Email không được để trống!!"),
@@ -66,6 +68,7 @@ function Register() {
 
             const newAccount = {
                 ...values,
+                id: generateUniqueUserId(),
                 role: "customer",
                 status: "active",
                 created,

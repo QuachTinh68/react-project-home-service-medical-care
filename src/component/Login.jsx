@@ -5,7 +5,7 @@ import "../css/Login.css";
 import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
-    const [id, setId] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
@@ -15,7 +15,7 @@ function Login() {
         try {
             const res = await axios.get("http://localhost:3001/users");
             const user = res.data.find(
-                (u) => u.id === id && u.password === password && u.status === "active"
+                (u) => u.username === username && u.password === password && u.status === "active"
             );
 
             if (user) {
@@ -45,10 +45,10 @@ function Login() {
                     <label htmlFor="id">Tên Đăng Nhập:</label>
                     <input
                         type="text"
-                        id="id"
+                        id="username"
                         placeholder="Tên đăng nhập ..."
-                        value={id}
-                        onChange={(e) => setId(e.target.value)}
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
                     />
                     <label htmlFor="password">Mật Khẩu:</label>
                     <input

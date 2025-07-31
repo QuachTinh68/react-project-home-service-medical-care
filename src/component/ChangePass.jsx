@@ -28,15 +28,15 @@ function ChangePass() {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
 
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const users = JSON.parse(localStorage.getItem("user"));
 
     useEffect(() => {
-        if (currentUser?.id) {
-            axios.get(`http://localhost:3001/users/${currentUser.id}`)
+        if (users?.id) {
+            axios.get(`http://localhost:3001/users/${users.id}`)
                 .then((res) => setUser(res.data))
                 .catch((err) => console.error("Lỗi lấy thông tin user:", err));
         }
-    }, [currentUser]);
+    }, [users]);
 
     const formik = useFormik({
         initialValues: PASS_INITIAL_VALUES,

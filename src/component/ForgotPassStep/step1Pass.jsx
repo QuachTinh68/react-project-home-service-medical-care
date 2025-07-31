@@ -1,4 +1,7 @@
-function Step1_EmailForm({ userid, email, setUserId, setEmail, handleSubmit, error }) {
+import React from "react";
+import { Link } from "react-router-dom";
+
+function Step1_EmailForm({ username, email, setUsername, setEmail, handleSubmit, error }) {
     return (
         <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
             <h2>Quên mật khẩu</h2>
@@ -6,8 +9,8 @@ function Step1_EmailForm({ userid, email, setUserId, setEmail, handleSubmit, err
             <label>Tên đăng nhập:</label>
             <input
                 type="text"
-                value={userid}
-                onChange={(e) => setUserId(e.target.value)}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
             />
             <label>Email đã đăng ký:</label>
@@ -17,6 +20,9 @@ function Step1_EmailForm({ userid, email, setUserId, setEmail, handleSubmit, err
                 onChange={(e) => setEmail(e.target.value)}
                 required
             />
+            <div className="login">
+                <Link to="/Login">Đã có tài khoản?</Link>
+            </div>
             <button type="submit">Xác nhận</button>
             {error && <p className="error">{error}</p>}
         </form>

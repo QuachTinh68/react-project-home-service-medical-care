@@ -7,19 +7,6 @@ const RegisterForm = ({ formik, errors }) => {
         <form onSubmit={formik.handleSubmit} className="register-form">
             <h2>Đăng ký tài khoản</h2>
             <div className="input-wrapper">
-                <label htmlFor="username">Mã tài khoản:</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="id"
-                    placeholder="Tên đăng nhập ..."
-                    value={formik.values.id}
-                    disabled
-                    className={classNames({ error: !!errors.id })}
-                />
-                {errors.id && <p className="error-message">{errors.id}</p>}
-            </div>
-            <div className="input-wrapper">
                 <label htmlFor="fullname">Họ và tên:</label>
                 <input
                     type="text"
@@ -84,11 +71,10 @@ const RegisterForm = ({ formik, errors }) => {
                 <input
                     type="text"
                     id="username"
-                    name="id"
+                    name="username"
                     placeholder="Tên đăng nhập ..."
-                    value={formik.values.id}
+                    value={formik.values.username}
                     onChange={formik.handleChange}
-                    disabled
                     className={classNames({ error: !!errors.id })}
                 />
                 {errors.id && <p className="error-message">{errors.id}</p>}

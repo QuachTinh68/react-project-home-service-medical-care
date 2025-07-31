@@ -98,7 +98,7 @@ const InvoiceForm = (props) => {
                 <div className="input-wrapper">
                     <input
                         name="tongTien"
-                        value={values.tongTien}
+                        value={(values.tongTien).toLocaleString()}
                         disabled
                         placeholder="Tổng tiền"
                     />
@@ -124,7 +124,7 @@ const InvoiceForm = (props) => {
                         <option value="">Chọn trạng thái</option>
                         <option value="completed">Hoàn thành</option>
                         <option value="pending">Đang xử lý</option>
-                        <option value="pending">Đã hoàn tiền</option>
+                        <option value="refunded">Đã hoàn tiền</option>
                         <option value="cancelled">Đã hủy</option>
                     </select>
                 </div>

@@ -307,7 +307,10 @@ function Services() {
                                 <th>Giá thành</th>
                                 <th>Mô tả</th>
                                 <th>Trạng thái</th>
-                                <th>Ngày tạo</th>
+                                {user.role === "admin" && (
+                                    <th>Ngày tạo</th>
+                                )}
+
                                 <th>Người tạo</th>
                                 <th>Thao tác</th>
                             </tr>
@@ -318,7 +321,7 @@ function Services() {
                                     <td>{svc.id}</td>
                                     <td>{svc.name}</td>
                                     <td>{svc.categoryId}</td>
-                                    <td>{svc.price}</td>
+                                    <td>{svc.price.toLocaleString()} VND</td>
                                     <td>{svc.description}</td>
                                     <td>
                                         <span>
@@ -326,7 +329,9 @@ function Services() {
                                                 : "Bị khóa"}
                                         </span>
                                     </td>
-                                    <td>{svc.created}</td>
+                                    {user.role === "admin" && (
+                                        <td>{svc.created}</td>
+                                    )}
                                     <td>{svc.creator}</td>
                                     <td className="managerBtn">
                                         <button
@@ -352,7 +357,7 @@ function Services() {
                                                 Sửa
                                             </button>
                                         ) : null}
-                                        {user.role === "admin" && (
+                                        {user.role === "admin" || svc.creator === user.id ? (
                                             <button
                                                 className="btn btn-delete"
                                                 onClick={() => {
@@ -382,7 +387,7 @@ function Services() {
                                             >
                                                 Xóa
                                             </button>
-                                        )}
+                                        ) : null}
                                     </td>
                                 </tr>
                             ))}
