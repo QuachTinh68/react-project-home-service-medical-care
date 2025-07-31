@@ -11,8 +11,9 @@ const InforAccountForm = ({
 }) => {
     return (
         <div className="user-profile-container">
-            <h2>Thông tin cá nhân</h2>
+
             <div className="user-info-form">
+                <h2>Thông tin cá nhân</h2>
                 <label className="input-wrapper">Mã tài khoản:
                     <input value={values.id || ""} disabled />
                 </label>
@@ -85,7 +86,7 @@ const InforAccountForm = ({
                     <input value={values.created || "N/A"} disabled />
                 </label>
 
-                <label className="input-wrapper">
+                <label className="input-wrapper">Lần thay đổi gần nhất:
                     <textarea
                         className="input-history"
                         value={
@@ -100,11 +101,11 @@ const InforAccountForm = ({
                 <div className="actions">
                     {isEditing ? (
                         <>
-                            <button className="btn btnSave" type="button" onClick={handleSave}>Lưu</button>
-                            <button className="btn btnClose" type="button" onClick={handleCancelEdit}>Hoàn tác</button>
+                            <button className="btn btnSaving" type="button" onClick={handleSave}>Lưu</button>
+                            <button className="btn btnClosing" type="button" onClick={handleCancelEdit}>Hoàn tác</button>
                         </>
                     ) : (
-                        <button className="btn btn-edit" type="button" onClick={handleStartEdit}>Chỉnh sửa</button>
+                        <button className="btn btn-editing" type="button" onClick={handleStartEdit}>Chỉnh sửa</button>
                     )}
                 </div>
             </div>

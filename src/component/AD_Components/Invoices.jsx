@@ -31,7 +31,7 @@ function Invoices() {
     const [services, setServices] = useState([]);
 
     //lưu data account đang đăng Nhập
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const user = JSON.parse(localStorage.getItem("user"));
 
     useEffect(() => {
         Promise.all([
@@ -81,7 +81,9 @@ function Invoices() {
 
         const matchStatus = filterStatus === "" || inv.status === filterStatus;
 
-        return matchSearch && matchStatus;
+        const matchRole = user.role === "admin" || inv.staffId === user.id;
+
+        return matchSearch && matchStatus && matchRole;
     });
 
     //set page và số data phân trang
@@ -129,7 +131,7 @@ function Invoices() {
         }
 
         // Nếu acction là add
-        if (action === "add" && currentUser.role === "admin") {
+        if (action === "add" && user.role === "admin") {
             const newId = generateUniqueId(invoices);
             const created = new Date().toISOString().slice(0, 10);
 
@@ -137,7 +139,7 @@ function Invoices() {
                 ...values,
                 id: newId,
                 created,
-                creator: currentUser.id,
+                creator: user.id,
                 status: values.status || "pending",
             };
             try {
@@ -224,8 +226,10 @@ function Invoices() {
                             <option value="refunded">Đã hoàn tiền</option>
                             <option value="cancelled">Đã hủy</option>
                         </select>
+                        {user.role === "admin" && (
+                            <button className="btnAddInvoice" onClick={() => setMode("add")}>Thêm</button>
+                        )}
 
-                        <button className="btnAddInvoice" onClick={() => setMode("add")}>Thêm</button>
 
                     </div>
 
@@ -256,7 +260,7 @@ function Invoices() {
                                     <td>{invoice.creator}</td>
                                     <td className="managerBtn">
                                         <button className="btn btnView" onClick={() => { setValues(invoice); setMode("view"); }}>Xem</button>
-                                        {invoice.status !== "refunded" && (
+                                        {invoice.status !== "refunded" && user.role === "admin" && (
                                             <button className="btn btn-delete" onClick={() => handleRefund(invoice)} >
                                                 Hoàn tiền
                                             </button>

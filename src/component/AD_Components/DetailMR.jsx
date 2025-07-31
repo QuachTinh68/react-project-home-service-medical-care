@@ -29,6 +29,7 @@ const DetailMR = (props) => {
             </h3>
             <form onSubmit={formik.handleSubmit}>
                 <div className="input-wrapper">
+                    <label>Mã Hồ Sơ:</label>
                     <input
                         name="id"
                         value={values.id}
@@ -38,29 +39,32 @@ const DetailMR = (props) => {
                     />
                 </div>
                 <div className="input-wrapper">
+                    <label>Mã Bệnh Nhân:</label>
                     <input
                         name="userId"
                         value={values.userId}
                         onChange={formik.handleChange}
-                        disabled={!canEdit}
+                        disabled
                         placeholder="Mã Bệnh Nhân"
                     />
                 </div>
                 <div className="input-wrapper">
+                    <label>Tên bệnh nhân:</label>
                     <input
                         name="userName"
                         value={getUserName(values.userId)}
-                        disabled
+                        disabled={mode !== "add"}
                         placeholder="Tên Bệnh Nhân"
                     />
                 </div>
                 <div className="input-wrapper">
+                    <label>Tiền sử bệnh:</label>
                     <input
                         className={classNames({ error: !!errors["tienSuBenh"] })}
                         name="tienSuBenh"
                         value={values.tienSuBenh}
                         onChange={formik.handleChange}
-                        disabled={!canEdit}
+                        disabled={mode !== "add"}
                         placeholder="Tiền sử bệnh"
                     />
                     {errors["tienSuBenh"] && (
@@ -68,6 +72,7 @@ const DetailMR = (props) => {
                     )}
                 </div>
                 <div className="input-wrapper">
+                    <label>Ngày tạo</label>
                     <input
                         name="created"
                         value={values.created}
@@ -76,26 +81,40 @@ const DetailMR = (props) => {
                         placeholder="Ngày tạo"
                     />
                 </div>
-                <div className="input-wrapper">
-                    <input
-                        name="lastUpdated"
-                        value={
-                            Array.isArray(values.lanCapNhatGanNhat) && values.lanCapNhatGanNhat.length > 0
-                                ? values.lanCapNhatGanNhat.at(-1).time
-                                : ""
-                        }
-                        disabled
-                        placeholder="Lần cập nhật gần nhất"
-                    />
-                </div>
+                {Array.isArray(values.lanCapNhatGanNhat) && values.lanCapNhatGanNhat.length > 0 && (
+                    <div className="input-wrapper">
+                        <label>Lần cập nhật gần nhất:</label>
+                        <textarea
+                            value={`${values.lanCapNhatGanNhat.at(-1).time} - ${values.lanCapNhatGanNhat.at(-1).action}`}
+                            disabled
+                        />
+                    </div>
+                )}
+
+                {mode === "edit" && role === "medicalstaff" && (
+                    <div className="input-wrapper">
+                        <label>Thêm ghi chú mới:</label>
+                        <textarea
+                            name="note"
+                            value={values.note || ""}
+                            onChange={formik.handleChange}
+                            placeholder="Nhập nội dung cập nhật..."
+                        />
+                    </div>
+                )}
 
                 <div className="form-actions">
-                    {canEdit && (
+                    {mode === "add" && (
                         <button type="submit" className="btn btnConfirm">
-                            {mode === "add" ? "Xác nhận" : "Lưu"}
+                            Xác nhận
                         </button>
                     )}
-                    <button type="button" className="btn btnClose" onClick={handleClosedForm}>
+                    {mode === "edit" && role === "medicalstaff" && (
+                        <button type="submit" className="btn btnSave">
+                            Cập nhật
+                        </button>
+                    )}
+                    <button className="btn btnClose" type="button" onClick={handleClosedForm}>
                         Đóng
                     </button>
                 </div>

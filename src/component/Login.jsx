@@ -8,7 +8,6 @@ function Login() {
     const [id, setId] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    const navigate = useNavigate();
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -20,11 +19,11 @@ function Login() {
             );
 
             if (user) {
-                localStorage.setItem("currentUser", JSON.stringify(user));
-                localStorage.setItem("userId", user.id);
-                if (user.role === "admin") navigate("/Account");
-                else if (user.role === "customer") navigate("/customer");
-                else if (user.role === "medicalstaff") navigate("/staff");
+                localStorage.setItem("user", JSON.stringify(user));
+                // Chuyển hướng đến route mặc định theo role
+                if (user.role === "admin") window.location.href = "/Account";
+                else if (user.role === "medicalstaff") window.location.href = "/Services";
+                else if (user.role === "customer") window.location.href = "/Invoices";
             } else {
                 setError("Thông tin đăng nhập không chính xác hoặc tài khoản đã bị khóa.");
             }

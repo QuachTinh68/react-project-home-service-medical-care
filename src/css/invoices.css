@@ -78,19 +78,9 @@
   margin-top: 20px;
 }
 
-.filter-group select {
-  padding: 6px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-  cursor: pointer;
-  background-color: white;
-  color: #333;
-  outline: none;
-  transition: 0.3s;
+#filterSelectStatus {
+  width: 180px;
 }
-
-
 
 
 /* Table styling */

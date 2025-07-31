@@ -37,12 +37,11 @@ function InforAccount() {
     const [user, setUser] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
     const navigate = useNavigate();
-    // const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
     useEffect(() => {
-        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-        if (currentUser?.id) {
-            axios.get(`http://localhost:3001/users/${currentUser.id}`)
+        const userLogin = JSON.parse(localStorage.getItem("user"));
+        if (userLogin?.id) {
+            axios.get(`http://localhost:3001/users/${userLogin.id}`)
                 .then((res) => {
                     setUser(res.data);
                     formik.setValues(res.data);

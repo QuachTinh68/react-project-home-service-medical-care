@@ -8,6 +8,8 @@ function Heading() {
     const navigate = useNavigate();
     const [showDropdown, setShowDropdown] = useState(false);
     const dropdownRef = useRef(null);
+    const user = JSON.parse(localStorage.getItem("user"));
+    const username = user?.id || "USER";
 
     const toggleDropdown = (e) => {
         e.stopPropagation();
@@ -29,6 +31,7 @@ function Heading() {
         e.preventDefault();
         const confirmed = window.confirm("Bạn có chắc chắn muốn đăng xuất không?");
         if (confirmed) {
+            localStorage.removeItem("user");
             navigate("/Login");
         }
     };
@@ -44,7 +47,7 @@ function Heading() {
             </button>
             <div className="user-option" ref={dropdownRef}>
                 <i className="fa-solid fa-user"></i>
-                <p>ADMIN01</p>
+                <p>{username}</p>
                 <button id="choose-option-account" onClick={toggleDropdown}>
                     <i className="fa-solid fa-caret-down"></i>
                 </button>

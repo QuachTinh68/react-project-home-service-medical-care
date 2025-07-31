@@ -447,6 +447,16 @@
       "status": "active",
       "created": "2025-07-28",
       "creator": "ADMIN1"
+    },
+    {
+      "id": "SVC13",
+      "name": "Chăm sóc hậu phẫu thuật",
+      "description": "Dịch vụ chăm sóc từ A đến Z cho quý khách vừa thực hiện các ca phẫu thuật.",
+      "categoryId": "CAT04",
+      "price": 200000,
+      "status": "pending",
+      "created": "2025-07-31",
+      "creator": "MS03"
     }
   ],
   "servicesCategory": [
@@ -482,7 +492,7 @@
       "name": "Phục hồi chức năng",
       "description": "Dịch vụ hỗ trợ phục hồi chức năng sức khỏe cá nhân và gia đình.",
       "status": "inactive",
-      "serviceCount": 3,
+      "serviceCount": 4,
       "created": "2024-07-25",
       "creator": "MS02"
     },
@@ -507,6 +517,14 @@
         {
           "time": "09:15:00 28/07/2025",
           "action": "Tạo hồ sơ bệnh án"
+        },
+        {
+          "time": "13:58:35 31/7/2025",
+          "action": "Chỉnh sửa hồ sơ bệnh án"
+        },
+        {
+          "time": "14:08:22 31/7/2025",
+          "action": "Dị ứng nhẹ với thời tiết thay đổi"
         }
       ]
     },

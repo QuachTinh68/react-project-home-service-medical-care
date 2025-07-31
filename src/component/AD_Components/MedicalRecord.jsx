@@ -30,7 +30,7 @@ function MedicalRecord() {
     const [loading, setLoading] = useState(true);
 
     //lưu data account đang đăng Nhập
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const user = JSON.parse(localStorage.getItem("user"));
 
     useEffect(() => {
         Promise.all([
@@ -125,12 +125,12 @@ function MedicalRecord() {
         }
 
         const now = new Date();
-        const updateMR = {
+        const addMR = {
             time: now.toLocaleTimeString("vi-VN") + " " + now.toLocaleDateString("vi-VN"),
-            action: action === "add" ? "Tạo hồ sơ bệnh án" : "Chỉnh sửa hồ sơ bệnh án",
+            action: action === "add" && "Tạo hồ sơ bệnh án",
         };
         // Nếu acction là add
-        if (action === "add" && currentUser.role === "customer") {
+        if (action === "add" && user.role === "customer") {
             const newId = generateUniqueId(MedicalRecord);
             const created = new Date().toISOString().slice(0, 10);
 
@@ -138,9 +138,9 @@ function MedicalRecord() {
                 ...values,
                 id: newId,
                 created,
-                creator: currentUser.id,
-                userId: currentUser.id,
-                lanCapNhatGanNhat: [updateMR],
+                creator: user.id,
+                userId: user.id,
+                lanCapNhatGanNhat: [addMR],
             };
             try {
                 //thêm dịch vụ vào api
@@ -154,11 +154,21 @@ function MedicalRecord() {
                 alert("Lỗi thêm hồ sơ.");
             }
         }
-        else if (action === "edit") {
+        else if (action === "edit" && user.role === "medicalstaff") {
+            const now = new Date();
+            const newNote = values.note || "";
+
+            const updateMR = {
+                time: now.toLocaleTimeString("vi-VN") + " " + now.toLocaleDateString("vi-VN"),
+                action: newNote,
+            }
             const updatedRecord = {
                 ...values,
                 lanCapNhatGanNhat: [...values.lanCapNhatGanNhat, updateMR],
             };
+
+            delete updatedRecord.note;
+
             try {
                 await axios.put(`http://localhost:3001/medicalRecords/${values.id}`, updatedRecord);
                 setMedicalRecord((prev) =>
@@ -201,7 +211,7 @@ function MedicalRecord() {
                                 setCurrentPage(1);
                             }}
                         />
-                        {currentUser.role === "customer" && (
+                        {user.role === "customer" && (
                             <button className="btnAdd" onClick={() => setMode("add")}>Thêm</button>
                         )}
                     </div>
@@ -233,7 +243,7 @@ function MedicalRecord() {
                                         : "---"}</td>
                                     <td className="managerBtn">
                                         <button className="btn btnView" onClick={() => { setValues(mr); setMode("view"); }}>Xem</button>
-                                        {currentUser.role === "medicalstaff" && (
+                                        {user.role === "medicalstaff" && (
                                             <button className="btn btn-edit" onClick={() => { setValues(mr); setMode("edit"); }}>Sửa</button>
                                         )}
                                     </td>
@@ -249,7 +259,7 @@ function MedicalRecord() {
                     values={values}
                     errors={errors}
                     mode={mode}
-                    role={currentUser.role}
+                    role={user.role}
                     handleClosedForm={handleClosedForm}
                     handleAddNewOrChangeMR={handleAddNewOrChangeMR}
                     getUserName={getUserName}

@@ -139,12 +139,16 @@ tbody tr:hover {
   box-shadow: 0 4px 16px rgba(0, 172, 177, 0.16);
 }
 
-.btn-edit,
+.btn-editing {
+  background-color: var(--color-xanh-nhat);
+  color: white;
+  margin-left: 200px;
+  padding: 8px 20px;
+}
 .btnView {
   background-color: var(--color-xanh-nhat);
   color: white;
   margin-right: 5px;
-  padding: 10px 10px;
   padding: 8px 20px;
 }
 
@@ -155,9 +159,9 @@ tbody tr:hover {
   padding: 8px 20px;
 }
 
-.btn-edit:hover,
+.btn-editing:hover,
 .btnView:hover,
-.btnSave:hover,
+.btnSaving:hover,
 .btnConfirm:hover {
   background-color: var(--color-xanh-dam-1-nua);
 }
@@ -166,7 +170,7 @@ tbody tr:hover {
   background-color: #c82333;
 }
 
-.btnSave,
+.btnSaving,
 .btnConfirm {
   background-color: var(--color-xanh-nhat);
   color: white;
@@ -206,6 +210,13 @@ tbody tr:hover {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   max-width: 600px;
   margin: 0 auto;
+}
+.user-info-form label {
+  color: var(--color-xanh-dam-1-nua);
+  font-weight: bold;
+}
+.user-info-form input {
+  margin-top: 10px;
 }
 
 .user-info-form h3 {

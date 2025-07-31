@@ -243,6 +243,12 @@ tbody tr:hover {
   margin: 30px auto;
 }
 
+.medical-record-form label {
+  color: var(--color-xanh-dam-1-nua);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
 .medical-record-form h3 {
   text-align: center;
   color: #006666;
@@ -324,11 +330,11 @@ tbody tr:hover {
   flex-direction: column;
   margin-top: 14px;
 
-  .error {
+  
+}
+.error {
     border-color: red;
   }
-}
-
 .input-wrapper .error-message {
   padding: 0;
   color: red;
@@ -346,3 +352,13 @@ tbody tr:hover {
   height: 39px;
   padding-left: 16px;
 }
+
+textarea {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  height: 100%;
+  padding: 10px 10px;
+}
+
