@@ -12,13 +12,16 @@ import ForgotPassword from 'component/ForgotPassword';
 import InforAccount from 'component/InforAccount';
 import Login from 'component/Login';
 import Register from 'component/Register';
+import LandingPage from 'features/customer_pages/LandingPage';
 import React, { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import './App.css';
 
+
 // route mstaff
 import MSLayout from 'component/MS_Components/MSLayout';
-import LandingPage from 'features/customer_pages/LandingPage';
+// import PlanMS from 'component/MS_Components/PlanMS';
+import Feedback from 'component/MS_Components/Feedback';
 
 function App() {
   const [role, setRole] = useState(null);
@@ -49,6 +52,7 @@ function App() {
 
           {role === "medicalstaff" && (
             <Route path="/" element={<MSLayout />} > 
+              <Route path="Feedback" element={<Feedback />} />
               <Route path="Services" element={<Services />} />
               <Route path="MedicalRecord" element={<MedicalRecord />} />
               <Route path="Invoices" element={<Invoices />} />

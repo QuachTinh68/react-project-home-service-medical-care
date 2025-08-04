@@ -237,8 +237,8 @@ function Invoices() {
                         <thead>
                             <tr>
                                 <th>Mã hóa đơn</th>
-                                <th>Mã khách hàng</th>
                                 <th>Mã nhân viên</th>
+                                <th>Mã khách hàng</th>
                                 <th>Mã dịch vụ</th>
                                 <th>Tổng tiền</th>
                                 <th>Trạng thái</th>

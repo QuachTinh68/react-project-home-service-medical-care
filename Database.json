@@ -683,7 +683,7 @@
       "userId": "USER02",
       "serviceId": "SVC03",
       "tongTien": "150000",
-      "status": "pending",
+      "status": "completed",
       "created": "2025-04-03",
       "creator": "ADMIN01"
     },
@@ -786,6 +786,118 @@
       "status": "pending",
       "created": "2025-07-29",
       "creator": "ADMIN1"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BOOK01",
+      "customerId": "USER01",
+      "staffId": "MS01",
+      "serviceId": "SVC01",
+      "date": "2025-08-05",
+      "time": "08:00",
+      "status": "pending",
+      "note": "Khám tổng quát định kỳ"
+    },
+    {
+      "id": "BOOK02",
+      "customerId": "USER02",
+      "staffId": "MS02",
+      "serviceId": "SVC02",
+      "date": "2025-08-05",
+      "time": "10:00",
+      "status": "pending",
+      "note": "Khám sức khỏe doanh nghiệp"
+    },
+    {
+      "id": "BOOK03",
+      "customerId": "USER03",
+      "staffId": "MS03",
+      "serviceId": "SVC03",
+      "date": "2025-08-06",
+      "time": "09:00",
+      "status": "pending",
+      "note": "Khám tại nhà cho người già"
+    },
+    {
+      "id": "BOOK04",
+      "customerId": "USER04",
+      "staffId": "MS04",
+      "serviceId": "SVC04",
+      "date": "2025-08-06",
+      "time": "13:00",
+      "status": "pending",
+      "note": "Xét nghiệm máu"
+    },
+    {
+      "id": "BOOK05",
+      "customerId": "USER05",
+      "staffId": "MS05",
+      "serviceId": "SVC05",
+      "date": "2025-08-07",
+      "time": "15:00",
+      "status": "pending",
+      "note": "Xét nghiệm nước tiểu"
+    },
+    {
+      "id": "BOOK06",
+      "customerId": "USER06",
+      "staffId": "MS06",
+      "serviceId": "SVC06",
+      "date": "2025-08-07",
+      "time": "08:00",
+      "status": "pending",
+      "note": "Kiểm tra đường huyết"
+    },
+    {
+      "id": "BOOK07",
+      "customerId": "USER07",
+      "staffId": "MS01",
+      "serviceId": "SVC07",
+      "date": "2025-08-08",
+      "time": "09:30",
+      "status": "pending",
+      "note": "Tư vấn tâm lý cá nhân"
+    },
+    {
+      "id": "BOOK08",
+      "customerId": "USER08",
+      "staffId": "MS02",
+      "serviceId": "SVC08",
+      "date": "2025-08-08",
+      "time": "14:00",
+      "status": "pending",
+      "note": "Tư vấn tâm lý gia đình"
+    },
+    {
+      "id": "BOOK09",
+      "customerId": "USER09",
+      "staffId": "MS03",
+      "serviceId": "SVC11",
+      "date": "2025-08-09",
+      "time": "08:30",
+      "status": "pending",
+      "note": "Chăm sóc thai kỳ"
+    },
+    {
+      "id": "BOOK10",
+      "customerId": "USER10",
+      "staffId": "MS05",
+      "serviceId": "SVC12",
+      "date": "2025-08-09",
+      "time": "10:00",
+      "status": "pending",
+      "note": "Tư vấn dinh dưỡng cho mẹ bầu"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "1a51",
+      "invoiceId": "HD03",
+      "staffId": "MS03",
+      "userId": "USER02",
+      "note": "Khách hàng thân thiện, đã điều trị 80%",
+      "created": "2025-08-04T07:45:55.403Z"
     }
   ]
 }
