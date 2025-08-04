@@ -1,0 +1,409 @@
+.banner {
+    background-color: #06636d;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+}
+
+/* Background patterns - ECG line and hexagonal shapes */
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(255, 255, 255, 0.1) 10%, 
+            rgba(255, 255, 255, 0.1) 15%, 
+            transparent 20%,
+            rgba(255, 255, 255, 0.1) 30%,
+            rgba(255, 255, 255, 0.1) 35%,
+            transparent 40%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0.1) 55%,
+            transparent 60%,
+            rgba(255, 255, 255, 0.1) 70%,
+            rgba(255, 255, 255, 0.1) 75%,
+            transparent 80%,
+            rgba(255, 255, 255, 0.1) 90%,
+            rgba(255, 255, 255, 0.1) 95%,
+            transparent 100%
+        ),
+        radial-gradient(circle at 20% 80%, rgba(30, 233, 182, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(30, 233, 182, 0.08) 0%, transparent 50%);
+    background-repeat: repeat-y, no-repeat, no-repeat;
+    background-position: center, bottom left, top right;
+    background-size: 100% 60px, 400px 400px, 400px 400px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.banner__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+    gap: 60px;
+}
+
+.banner__content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.banner__welcome-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.banner__welcome {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.banner__welcome-line {
+    width: 30px;
+    height: 2px;
+    background-color: #fff;
+    opacity: 0.8;
+}
+
+.banner__title {
+    font-size: 3.8rem;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.banner__title-highlight {
+    color: #1de9b6;
+    position: relative;
+}
+
+.banner__title-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #1de9b6, transparent);
+    border-radius: 2px;
+}
+
+.banner__search-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.banner__search-label-icon {
+    color: #1de9b6;
+    font-size: 1rem;
+}
+
+.banner__search-form {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.banner__search-form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.banner__search-input,
+.banner__location-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+.banner__search-input:focus,
+.banner__location-input:focus {
+    border-color: #1de9b6;
+    box-shadow: 0 0 0 3px rgba(30, 233, 182, 0.1);
+    background-color: #fff;
+    transform: translateY(-1px);
+}
+
+.banner__search-input:hover,
+.banner__location-input:hover {
+    border-color: #1de9b6;
+    background-color: #fff;
+}
+
+.banner__search-input::placeholder,
+.banner__location-input::placeholder {
+    color: #888;
+    font-weight: 500;
+}
+
+.banner__location-input-wrapper {
+    position: relative;
+}
+
+.banner__location-input {
+    padding-right: 45px;
+}
+
+.banner__location-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.banner__location-input:focus + .banner__location-icon {
+    color: #1de9b6;
+}
+
+.banner__find-button {
+    background-color: #1de9b6;
+    color: #06636d;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(30, 233, 182, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner__find-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.banner__find-button:hover {
+    background-color: #1ac79e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 233, 182, 0.4);
+}
+
+.banner__find-button:hover::before {
+    left: 100%;
+}
+
+.banner__find-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(30, 233, 182, 0.3);
+}
+
+.banner__search-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.banner__find-button:hover .banner__search-icon {
+    transform: scale(1.1);
+}
+
+.banner__image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.banner__image-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.banner__image-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+.banner__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.banner__image-container:hover .banner__image {
+    transform: scale(1.05);
+}
+
+/* Desktop Layout - Horizontal Form */
+@media (min-width: 768px) {
+    .banner__search-form {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+    }
+    
+    .banner__search-input,
+    .banner__location-input {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .banner__find-button {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .banner__container {
+        padding: 0 32px;
+        gap: 40px;
+    }
+    
+    .banner__title {
+        font-size: 3.2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .banner {
+        padding: 80px 0;
+    }
+    
+    .banner__container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .banner__content {
+        max-width: 100%;
+    }
+    
+    .banner__title {
+        font-size: 3rem;
+    }
+    
+    .banner__image-wrapper {
+        justify-content: center;
+    }
+    
+    .banner__image-container {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner {
+        padding: 60px 0;
+    }
+    
+    .banner__container {
+        flex-direction: column;
+        gap: 40px;
+        padding: 0 24px;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .banner__title {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .banner__search-form {
+        padding: 20px;
+        gap: 15px;
+        flex-direction: column;
+    }
+    
+    .banner__search-input,
+    .banner__location-input,
+    .banner__find-button {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+    
+    .banner__image-wrapper {
+        justify-content: center;
+    }
+    
+    .banner__image-container {
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 576px) {
+    .banner__title {
+        font-size: 2.2rem;
+    }
+    
+    .banner__welcome {
+        font-size: 1rem;
+    }
+    
+    .banner__search-form {
+        border-radius: 10px;
+        padding: 15px;
+    }
+    
+    .banner__image-container {
+        max-width: 300px;
+    }
+    
+    .banner__search-label {
+        font-size: 0.9rem;
+    }
+}
+

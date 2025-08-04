@@ -18,6 +18,7 @@ import './App.css';
 
 // route mstaff
 import MSLayout from 'component/MS_Components/MSLayout';
+import LandingPage from 'features/customer_pages/LandingPage';
 
 function App() {
   const [role, setRole] = useState(null);
@@ -53,10 +54,13 @@ function App() {
               <Route path="Invoices" element={<Invoices />} />
               <Route path="ChangePass" element={<ChangePass />} />
               <Route path="InforAccount" element={<InforAccount />} />
-
             </Route>
           )}
           
+          {/* Route mặc định cho khách (không phải admin/medicalstaff) - Landing Page */}
+          {(!role || (role !== "admin" && role !== "medicalstaff")) && (
+            <Route path="/*" element={<LandingPage />} />
+          )}
         </Routes>
       );
 }

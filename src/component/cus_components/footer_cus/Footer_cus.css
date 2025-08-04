@@ -1,0 +1,352 @@
+
+.footer {
+  background: #06636d;
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background patterns */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(30, 233, 182, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(30, 233, 182, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ECG line at bottom */
+.footer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #1de9b6 10%, 
+    #1de9b6 15%, 
+    transparent 20%,
+    #1de9b6 30%,
+    #1de9b6 35%,
+    transparent 40%,
+    #1de9b6 50%,
+    #1de9b6 55%,
+    transparent 60%,
+    #1de9b6 70%,
+    #1de9b6 75%,
+    transparent 80%,
+    #1de9b6 90%,
+    #1de9b6 95%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+
+/* Top Section */
+.footer__top {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__top-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__logo-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer__logo {
+  height: 50px;
+  width: auto;
+}
+
+.footer__brand-name {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.footer__contact-info {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer__contact-icon {
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.footer__contact-details p {
+  margin: 4px 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.footer__contact-divider {
+  width: 1px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Footer Sections */
+.footer__main {
+  padding: 48px 0;
+}
+
+.footer__main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.footer__section {
+  position: relative;
+  z-index: 1;
+}
+
+.footer__section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+.footer__section-text {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer__address {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer__address-icon {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.footer__links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__links-list li {
+  margin-bottom: 12px;
+}
+
+.footer__link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+
+.footer__link:hover {
+  color: #1de9b6;
+}
+
+/* Subscribe Section */
+.footer__subscribe-form {
+  margin-bottom: 20px;
+}
+
+.footer__subscribe-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.footer__subscribe-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer__subscribe-input:focus {
+  outline: none;
+  border-color: #1de9b6;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.footer__subscribe-btn {
+  width: 100%;
+  padding: 12px 24px;
+  background: #1de9b6;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.footer__subscribe-btn:hover {
+  background: #14b89c;
+}
+
+.footer__subscribe-info p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Bottom Section */
+.footer__bottom {
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.footer__bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copyright {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+.footer__social-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer__social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer__social-icon:hover {
+  background: #1de9b6;
+  border-color: #1de9b6;
+  transform: translateY(-2px);
+}
+
+.footer__scroll-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: #1de9b6;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(30, 233, 182, 0.3);
+}
+
+.footer__scroll-top:hover {
+  background: #14b89c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 233, 182, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .footer__main-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  
+  .footer__top-container {
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+  }
+  
+  .footer__contact-info {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .footer__contact-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__main-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .footer__bottom-container {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .footer__top-container,
+  .footer__main-container,
+  .footer__bottom-container {
+    padding: 0 24px;
+  }
+  
+  .footer__brand-name {
+    font-size: 1.5rem;
+  }
+  
+  .footer__logo {
+    height: 40px;
+  }
+} 

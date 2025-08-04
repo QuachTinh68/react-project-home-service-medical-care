@@ -1,0 +1,77 @@
+.topbar {
+  background: #21747b;
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.topbar__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 44px;
+}
+
+.topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.topbar__info {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.topbar__icon {
+  margin-right: 8px;
+  font-size: 1.1em;
+  color: #fff;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar__social {
+  color: #fff;
+  font-size: 1.2em;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.topbar__social:hover {
+  color: #1de9b6;
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .topbar__container {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 24px;
+    gap: 12px;
+  }
+  
+  .topbar__left {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  
+  .topbar__info {
+    font-size: 0.9rem;
+  }
+} 
