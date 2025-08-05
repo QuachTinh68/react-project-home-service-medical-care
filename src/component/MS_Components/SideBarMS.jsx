@@ -12,13 +12,13 @@ function SideBarMS() {
                 <span>MedicalStaff</span>
             </div>
             <ul>
-                <NavLink to="/PlanMS" className={({ isActive }) => (isActive ? 'active' : '')}>
+                <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Lịch làm việc</li>
                 </NavLink>
                 <NavLink to="/Services" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Quản lý dịch vụ</li>
                 </NavLink>
-                <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
+                <NavLink to="/SupportRequest" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Yêu cầu hỗ trợ</li>
                 </NavLink>
                 <NavLink to="/Feedback" className={({ isActive }) => (isActive ? 'active' : '')}>

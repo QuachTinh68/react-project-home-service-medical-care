@@ -62,14 +62,21 @@ function MedicalRecord() {
     };
     //lấy tên user
     const getUserName = (userId) => {
-        const user = users.find(u => u.id === userId);
-        return user ? user.name : "Không rõ";
+        const userFromAPI = users.find(u => u.id === userId);
+        if (userFromAPI) return userFromAPI.name;
+
+        // fallback nếu userId chính là người đang login
+        if (user && user.id === userId) return user.name;
+
+        return "Không rõ";
     };
     //gán biến để filter và search
     const [searchTerm, setSearchTerm] = useState("");
 
     // Lọc dữ liệu theo tìm kiếm và bộ lọc
     const filteredMR = MedicalRecord.filter((mr) => {
+        if (user.role === "customer" && mr.userId !== user.id) return false;
+
         const lowerSearch = searchTerm.toLowerCase();
 
         const matchSearch =

@@ -1,5 +1,5 @@
 .banner {
-    background-color: #06636d;
+    background-color: var(--color-xanh-dam-nhat);
     position: relative;
     overflow: hidden;
     padding: 100px 0;

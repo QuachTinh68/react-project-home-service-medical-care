@@ -1,5 +1,16 @@
 import classNames from "classnames";
-
+const getRoleLabel = (role) => {
+    switch (role) {
+        case "customer":
+            return "Khách hàng";
+        case "medicalstaff":
+            return "Bác Sĩ";
+        case "admin":
+            return "Admin";
+        default:
+            return role || "";
+    }
+};
 const InforAccountForm = ({
     values = {},
     errors = {},
@@ -52,7 +63,7 @@ const InforAccountForm = ({
                 </label>
 
                 <label className="input-wrapper">Vai trò:
-                    <input value={values.role || ""} disabled />
+                    <input value={getRoleLabel(values.role) || ""} disabled />
                 </label>
 
                 <label className="input-wrapper">Ngày sinh:

@@ -54,7 +54,7 @@ function HeadingMS() {
                     <div className="account-dropdown" id="accountDropdown">
                         <ul>
                             <li><Link to="/InforAccount">Thông Tin Tài Khoản</Link></li>
-                            <li><Link to="/">Doanh Thu</Link></li>
+                            <li><Link to="/Income">Doanh Thu</Link></li>
                             <li><Link to="/ChangePass">Đổi Mật Khẩu</Link></li>
                             <li id="logoutBtn" onClick={handleLogout}>Đăng Xuất</li>
                         </ul>

@@ -1,9 +1,8 @@
 .menu {
-  background: #06636d;
+  background: var(--color-xanh-dam-nhat);
   border-bottom: none;
   font-family: 'Segoe UI', Arial, sans-serif;
   box-shadow: none;
-  z-index: 100;
 }
 .menu__container {
   max-width: 1200px;
@@ -29,8 +28,6 @@
   width: 60px;
   display: block;
   border-radius: 50%;
-
-  box-shadow: 0 4px 12px rgba(30, 233, 182, 0.3);
 }
 .menu__list {
   list-style: none;
@@ -108,7 +105,7 @@
   margin-left: 24px;
 }
 .menu__appointment-btn {
-  background: #1de9b6;
+  background: var(--color-xanh-nhat);
   color: #fff;
   border: none;
   padding: 16px 44px;

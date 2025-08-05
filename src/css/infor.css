@@ -139,10 +139,9 @@ tbody tr:hover {
   box-shadow: 0 4px 16px rgba(0, 172, 177, 0.16);
 }
 
-.btn-editing {
+.user-info-form .btn-editing {
   background-color: var(--color-xanh-nhat);
   color: white;
-  margin-left: 200px;
   padding: 8px 20px;
 }
 .btnView {
@@ -153,7 +152,7 @@ tbody tr:hover {
 }
 
 .btn-delete,
-.btnClose {
+.btnClose, .btnClosing {
   background-color: #d63031;
   color: white;
   padding: 8px 20px;
@@ -177,10 +176,14 @@ tbody tr:hover {
   padding: 8px 20px;
   border-radius: 20px;
   font-weight: bold;
-  margin-right: 20px;
   border-width: 0;
 }
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 150px;
 
+}
 .btn-add {
   background-color: var(--color-xanh-nhat);
   color: white;
@@ -293,12 +296,10 @@ tbody tr:hover {
   display: flex;
   flex-direction: column;
   margin-top: 14px;
-
-  .error {
+}
+.error {
     border-color: red;
   }
-}
-
 .input-wrapper .error-message {
   padding: 0;
   color: red;
@@ -316,3 +317,5 @@ select {
   height: 39px;
   padding-left: 16px;
 }
+
+

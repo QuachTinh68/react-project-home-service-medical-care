@@ -52,7 +52,9 @@ body {
 .heading-ngang .logo p {
       font-weight: 600;
 }
-
+.user-info-form h2 {
+  color: var(--color-xanh-dam-nhat);
+}
 .notif-btn {
       background: #e6f7fa;
       border: none;
@@ -114,7 +116,6 @@ body {
       z-index: 1000;
       width: 180px;
 }
-
 .account-dropdown ul {
       list-style: none;
       padding: 0;
@@ -128,4 +129,31 @@ body {
 
 .account-dropdown li:hover {
       background-color: var(--color-xanh-dam-1-nua);
+}
+.menu-option-cus {
+  display: flex;
+  height: 60px;
+}
+.menu-option-cus ul {
+  display: flex;              /* Sắp xếp các <li> nằm ngang */
+  list-style: none;           /* Loại bỏ dấu chấm đầu dòng */
+  padding: 0;                 /* Xóa khoảng cách mặc định */
+  margin: 0;  
+  gap: 30px;
+  height: 60px;
+  align-items: center;        /* Canh giữa theo chiều dọc */
+}
+
+.menu-option-cus li {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 8px 12px;
+  font-size: large;
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-option-cus li:hover {
+  background-color: var(--color-xanh-nhat);
 }

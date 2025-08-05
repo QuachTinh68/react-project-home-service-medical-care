@@ -3,7 +3,7 @@ import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebookF, FaTwitter, FaGooglePl
 import logo from "../../../assets/Logo_brand.png";
 import "./Footer_cus.css";
 
-const Footer = () => {
+const FooterCus = () => {
     const [email, setEmail] = useState("");
 
     const handleSubscribe = (e) => {
@@ -140,4 +140,4 @@ const Footer = () => {
     );
 };
 
-export default Footer; 
+export default FooterCus; 

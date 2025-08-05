@@ -1,5 +1,5 @@
 .topbar {
-  background: #21747b;
+  background: var(--color-xanh-dam-1-nua);
   color: #fff;
   font-size: 1rem;
   font-family: 'Segoe UI', Arial, sans-serif;

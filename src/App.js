@@ -12,7 +12,6 @@ import ForgotPassword from 'component/ForgotPassword';
 import InforAccount from 'component/InforAccount';
 import Login from 'component/Login';
 import Register from 'component/Register';
-import LandingPage from 'features/customer_pages/LandingPage';
 import React, { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import './App.css';
@@ -20,8 +19,14 @@ import './App.css';
 
 // route mstaff
 import MSLayout from 'component/MS_Components/MSLayout';
+import SupportRequest from 'component/MS_Components/SupportRequest';
 // import PlanMS from 'component/MS_Components/PlanMS';
 import Feedback from 'component/MS_Components/Feedback';
+import Income from 'component/MS_Components/Income';
+
+//route customer
+import LayoutCus from 'component/cus_components/LayoutCustomer';
+import LandingPage from 'features/customer_pages/LandingPage';
 
 function App() {
   const [role, setRole] = useState(null);
@@ -58,12 +63,22 @@ function App() {
               <Route path="Invoices" element={<Invoices />} />
               <Route path="ChangePass" element={<ChangePass />} />
               <Route path="InforAccount" element={<InforAccount />} />
+              <Route path="Income" element={<Income />} />
+              <Route path="SupportRequest" element={<SupportRequest />} />
             </Route>
           )}
           
           {/* Route mặc định cho khách (không phải admin/medicalstaff) - Landing Page */}
-          {(!role || (role !== "admin" && role !== "medicalstaff")) && (
-            <Route path="/*" element={<LandingPage />} />
+          {role === "customer" && (
+            <Route path="/" element={<LayoutCus />} > 
+              <Route path="/LandingPage" element={<LandingPage />} />
+
+              <Route path="ChangePass" element={<ChangePass />} />
+              <Route path="InforAccount" element={<InforAccount />} />
+              <Route path="MedicalRecord" element={<MedicalRecord />} />
+              <Route path="SupportRequest" element={<SupportRequest />} />
+            </Route>
+            
           )}
         </Routes>
       );

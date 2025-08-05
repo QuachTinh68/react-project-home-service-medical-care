@@ -177,7 +177,7 @@ function Invoices() {
                 });
         }
     };
-    //switch status 
+    //switch name status 
     const getStatusLabel = (status) => {
         switch (status) {
             case "pending": return "Đang xử lý";
@@ -205,7 +205,7 @@ function Invoices() {
                         <input
                             id="searchInvoicesInput"
                             type="text"
-                            placeholder="Tìm kiếm hồ sơ..."
+                            placeholder="Tìm kiếm hóa đơn..."
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);

@@ -899,5 +899,87 @@
       "note": "Khách hàng thân thiện, đã điều trị 80%",
       "created": "2025-08-04T07:45:55.403Z"
     }
+  ],
+  "supportRequests": [
+    {
+      "id": "SP01",
+      "customerId": "USER01",
+      "noiDung": "Tôi cần dời lịch khám sang tuần sau.",
+      "trangThai": "đã xử lí",
+      "ngayGui": "2025-08-01",
+      "phanHoi": "Tôi sẽ xem lịch và trả lời lại bạn sau. "
+    },
+    {
+      "id": "SP02",
+      "customerId": "USER02",
+      "noiDung": "Không thấy hóa đơn trong tài khoản.",
+      "trangThai": "completed",
+      "ngayGui": "2025-08-02",
+      "phanHoi": "Hóa đơn đã được cập nhật trong hệ thống."
+    },
+    {
+      "id": "SP03",
+      "customerId": "USER03",
+      "noiDung": "Tôi muốn thay đổi phương thức thanh toán.",
+      "trangThai": "pending",
+      "ngayGui": "2025-08-03",
+      "phanHoi": ""
+    },
+    {
+      "id": "SP04",
+      "customerId": "USER04",
+      "noiDung": "Lịch hẹn bị hủy mà không có lý do.",
+      "trangThai": "completed",
+      "ngayGui": "2025-08-01",
+      "phanHoi": "Xin lỗi, bác sĩ có việc đột xuất. Chúng tôi đã đặt lại lịch."
+    },
+    {
+      "id": "SP05",
+      "customerId": "USER05",
+      "noiDung": "Không nhận được email xác nhận.",
+      "trangThai": "pending",
+      "ngayGui": "2025-08-04",
+      "phanHoi": ""
+    },
+    {
+      "id": "SP06",
+      "customerId": "USER06",
+      "noiDung": "Cần tư vấn thêm về dịch vụ chăm sóc sau khám.",
+      "trangThai": "completed",
+      "ngayGui": "2025-08-03",
+      "phanHoi": "Chúng tôi đã gửi thông tin chi tiết qua email cho bạn."
+    },
+    {
+      "id": "SP07",
+      "customerId": "USER07",
+      "noiDung": "Ứng dụng bị lỗi khi đặt lịch.",
+      "trangThai": "completed",
+      "ngayGui": "2025-08-05",
+      "phanHoi": ""
+    },
+    {
+      "id": "SP08",
+      "customerId": "USER08",
+      "noiDung": "Tôi muốn hủy gói dịch vụ đã đăng ký.",
+      "trangThai": "pending",
+      "ngayGui": "2025-08-05",
+      "phanHoi": ""
+    },
+    {
+      "id": "SP09",
+      "customerId": "USER01",
+      "noiDung": "Không có ai đến đúng giờ theo lịch.",
+      "trangThai": "completed",
+      "ngayGui": "2025-08-02",
+      "phanHoi": "Chúng tôi xin lỗi và sẽ hoàn tiền 50% cho lần đó."
+    },
+    {
+      "id": "SP010",
+      "customerId": "USER02",
+      "noiDung": "Muốn bổ sung dịch vụ mới vào gói khám.",
+      "trangThai": "pending",
+      "ngayGui": "2025-08-04",
+      "phanHoi": ""
+    }
   ]
 }

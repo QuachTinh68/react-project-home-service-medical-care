@@ -1,6 +1,6 @@
 
 .footer {
-  background: #06636d;
+  background: var(--color-xanh-dam-nhat);
   color: #fff;
   font-family: 'Segoe UI', Arial, sans-serif;
   position: relative;
@@ -146,7 +146,6 @@
 
 .footer__address {
   display: flex;
-  align-items: center;
   gap: 12px;
   color: rgba(255, 255, 255, 0.9);
 }
@@ -174,7 +173,7 @@
 }
 
 .footer__link:hover {
-  color: #1de9b6;
+  color: var(--color-xanh-dam-1-nua);
 }
 
 /* Subscribe Section */
@@ -206,7 +205,7 @@
 .footer__subscribe-btn {
   width: 100%;
   padding: 12px 24px;
-  background: #1de9b6;
+  background: var(--color-xanh-nhat);;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -217,7 +216,7 @@
 }
 
 .footer__subscribe-btn:hover {
-  background: #14b89c;
+  background: var(--color-xanh-dam-1-nua);;
 }
 
 .footer__subscribe-info p {
@@ -274,8 +273,8 @@
 }
 
 .footer__social-icon:hover {
-  background: #1de9b6;
-  border-color: #1de9b6;
+  background: var(--color-xanh-nhat);;
+  border-color: var(--color-xanh-nhat);;
   transform: translateY(-2px);
 }
 
@@ -285,7 +284,7 @@
   justify-content: center;
   width: 50px;
   height: 50px;
-  background: #1de9b6;
+  background: var(--color-xanh-nhat);;
   border: none;
   border-radius: 50%;
   color: #fff;
@@ -296,7 +295,7 @@
 }
 
 .footer__scroll-top:hover {
-  background: #14b89c;
+  background: var(--color-xanh-dam-1-nua);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(30, 233, 182, 0.4);
 }

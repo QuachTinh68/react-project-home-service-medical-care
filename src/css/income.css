@@ -1,0 +1,45 @@
+.revenue-summary {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 12px;
+}
+.revenue-summary h3 {
+  margin-bottom: 20px;
+  color: var(--color-xanh-dam-nhat);
+}
+.summary-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  background: var(--color-xanh-nhat);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-width: 180px;
+}
+.titledetail {
+  margin-left: 20px;
+  margin-bottom: 20px;
+  color: var(--color-xanh-dam-nhat);
+
+}
+.card p {
+  font-weight: 500;
+  margin: 0;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  font-size: large;
+}
+
+.card h4 {
+  margin: 8px 0 0;
+  color: white;
+  text-align: center;
+  font-size: large;
+
+}

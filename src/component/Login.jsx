@@ -23,7 +23,7 @@ function Login() {
                 // Chuyển hướng đến route mặc định theo role
                 if (user.role === "admin") window.location.href = "/Account";
                 else if (user.role === "medicalstaff") window.location.href = "/Services";
-                else if (user.role === "customer") window.location.href = "/Invoices";
+                else if (user.role === "customer") window.location.href = "/LandingPage";
             } else {
                 setError("Thông tin đăng nhập không chính xác hoặc tài khoản đã bị khóa.");
             }
