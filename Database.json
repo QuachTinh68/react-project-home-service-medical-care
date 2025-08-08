@@ -816,7 +816,7 @@
       "serviceId": "SVC03",
       "date": "2025-08-06",
       "time": "09:00",
-      "status": "pending",
+      "status": "accepted",
       "note": "Khám tại nhà cho người già"
     },
     {
@@ -892,7 +892,7 @@
   ],
   "feedbacks": [
     {
-      "id": "1a51",
+      "id": "FB01",
       "invoiceId": "HD03",
       "staffId": "MS03",
       "userId": "USER02",
@@ -904,6 +904,7 @@
     {
       "id": "SP01",
       "customerId": "USER01",
+      "staffId": "MS01",
       "noiDung": "Tôi cần dời lịch khám sang tuần sau.",
       "trangThai": "đã xử lí",
       "ngayGui": "2025-08-01",
@@ -912,6 +913,7 @@
     {
       "id": "SP02",
       "customerId": "USER02",
+      "staffId": "MS02",
       "noiDung": "Không thấy hóa đơn trong tài khoản.",
       "trangThai": "completed",
       "ngayGui": "2025-08-02",
@@ -920,6 +922,7 @@
     {
       "id": "SP03",
       "customerId": "USER03",
+      "staffId": "MS03",
       "noiDung": "Tôi muốn thay đổi phương thức thanh toán.",
       "trangThai": "pending",
       "ngayGui": "2025-08-03",
@@ -928,6 +931,7 @@
     {
       "id": "SP04",
       "customerId": "USER04",
+      "staffId": "MS01",
       "noiDung": "Lịch hẹn bị hủy mà không có lý do.",
       "trangThai": "completed",
       "ngayGui": "2025-08-01",
@@ -936,6 +940,7 @@
     {
       "id": "SP05",
       "customerId": "USER05",
+      "staffId": "MS03",
       "noiDung": "Không nhận được email xác nhận.",
       "trangThai": "pending",
       "ngayGui": "2025-08-04",
@@ -944,6 +949,7 @@
     {
       "id": "SP06",
       "customerId": "USER06",
+      "staffId": "MS06",
       "noiDung": "Cần tư vấn thêm về dịch vụ chăm sóc sau khám.",
       "trangThai": "completed",
       "ngayGui": "2025-08-03",
@@ -952,14 +958,16 @@
     {
       "id": "SP07",
       "customerId": "USER07",
+      "staffId": "MS03",
       "noiDung": "Ứng dụng bị lỗi khi đặt lịch.",
-      "trangThai": "completed",
+      "trangThai": "pending",
       "ngayGui": "2025-08-05",
       "phanHoi": ""
     },
     {
       "id": "SP08",
       "customerId": "USER08",
+      "staffId": "MS03",
       "noiDung": "Tôi muốn hủy gói dịch vụ đã đăng ký.",
       "trangThai": "pending",
       "ngayGui": "2025-08-05",
@@ -968,6 +976,7 @@
     {
       "id": "SP09",
       "customerId": "USER01",
+      "staffId": "MS01",
       "noiDung": "Không có ai đến đúng giờ theo lịch.",
       "trangThai": "completed",
       "ngayGui": "2025-08-02",
@@ -976,9 +985,19 @@
     {
       "id": "SP010",
       "customerId": "USER02",
+      "staffId": "MS07",
       "noiDung": "Muốn bổ sung dịch vụ mới vào gói khám.",
       "trangThai": "pending",
       "ngayGui": "2025-08-04",
+      "phanHoi": ""
+    },
+    {
+      "id": "SP11",
+      "customerId": "USER01",
+      "staffId": "MS03",
+      "noiDung": "Tôi muốn tư vấn chế độ chăm sóc hậu phẫu thuật chi tiết hơn.",
+      "trangThai": "pending",
+      "ngayGui": "2025-08-08",
       "phanHoi": ""
     }
   ]

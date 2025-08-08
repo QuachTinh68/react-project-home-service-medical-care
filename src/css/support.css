@@ -54,3 +54,20 @@
 .status {
   white-space: nowrap;
 }
+.btnReq {
+  background-color: var(--color-xanh-nhat);
+  color: white;
+  padding: 10px 50px;
+  font-size: small;
+  border-radius: 20px;
+  font-weight: bold;
+  border-width: 0;
+  margin-bottom: 20px;
+
+}
+.btnReq:hover {
+  background-color: var(--color-xanh-dam-1-nua);
+}
+.support-container > .title {
+  color: var(--color-xanh-dam-1-nua);
+}

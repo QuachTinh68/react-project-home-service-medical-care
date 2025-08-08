@@ -12,7 +12,7 @@ function SideBarMS() {
                 <span>MedicalStaff</span>
             </div>
             <ul>
-                <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
+                <NavLink to="/WorkSchedule" className={({ isActive }) => (isActive ? 'active' : '')}>
                     <li>Lịch làm việc</li>
                 </NavLink>
                 <NavLink to="/Services" className={({ isActive }) => (isActive ? 'active' : '')}>

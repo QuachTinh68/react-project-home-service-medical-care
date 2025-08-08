@@ -22,7 +22,7 @@ function Login() {
                 localStorage.setItem("user", JSON.stringify(user));
                 // Chuyển hướng đến route mặc định theo role
                 if (user.role === "admin") window.location.href = "/Account";
-                else if (user.role === "medicalstaff") window.location.href = "/Services";
+                else if (user.role === "medicalstaff") window.location.href = "/WorkSchedule";
                 else if (user.role === "customer") window.location.href = "/LandingPage";
             } else {
                 setError("Thông tin đăng nhập không chính xác hoặc tài khoản đã bị khóa.");

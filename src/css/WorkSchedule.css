@@ -1,0 +1,75 @@
+.session-header {
+  font-weight: bold;
+  text-align: center;
+  background-color: var(--color-xanh-nhat);
+  color: white;
+}
+.schedule-cell {
+    background-color: white; /* vàng nhạt */
+}
+.schedule-cell1 {
+  background-color: var(--color-xanh-dam-1-nua);
+  color: white;
+}
+.task-box {
+  background-color: #dff0d8;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+}
+.task-info {
+  padding: 10px;
+  background-color: #abfbff;;
+  border-radius: 10px;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.booking-popup {
+  background: white;
+  padding: 20px;
+  width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #000;
+}
+.booking-popup h4 {
+  color: var(--color-xanh-dam-nhat)
+}
+.booking-popup li {
+  list-style: none;
+  padding: 10px;
+}
+.booking-item {
+  margin-bottom: 10px;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+.form-control {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-left: 10px;
+}
+.mb-3 {
+  margin-top: 10px;
+}
+.filterGroup {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+

@@ -8,6 +8,7 @@ import DetailMR from "./DetailMR";
 const MR_INITIAL_VALUES = {
     id: "",
     userId: "",
+    userName: "",
     tienSuBenh: "",
     nhomMau: "",
     created: "",
@@ -138,12 +139,19 @@ function MedicalRecord() {
         };
         // Nếu acction là add
         if (action === "add" && user.role === "customer") {
+
+            const alreadyExists = MedicalRecord.some(mr => mr.userId === user.id);
+            if (alreadyExists) {
+                alert("Bạn đã có hồ sơ bệnh án. Không thể tạo thêm.");
+                return;
+            }
             const newId = generateUniqueId(MedicalRecord);
             const created = new Date().toISOString().slice(0, 10);
 
             const newMR = {
                 ...values,
                 id: newId,
+                userName: getUserName(user.id),
                 created,
                 creator: user.id,
                 userId: user.id,
@@ -218,7 +226,7 @@ function MedicalRecord() {
                                 setCurrentPage(1);
                             }}
                         />
-                        {user.role === "customer" && (
+                        {user.role === "customer" && !MedicalRecord.some(mr => mr.userId === user.id) && (
                             <button className="btnAdd" onClick={() => setMode("add")}>Thêm</button>
                         )}
                     </div>

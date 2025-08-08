@@ -9,7 +9,7 @@ const DetailMR = (props) => {
         values,
         handleClosedForm,
         handleAddNewOrChangeMR,
-        getUserName = { getUserName },
+        getUserName,
     } = props;
 
     const isViewMode = mode === "view" || role === "admin";
@@ -53,9 +53,29 @@ const DetailMR = (props) => {
                     <input
                         name="userName"
                         value={getUserName(values.userId)}
-                        disabled={mode !== "add"}
+                        disable
                         placeholder="Tên Bệnh Nhân"
                     />
+                </div>
+                <div className="input-wrapper">
+                    <select
+                        name="nhomMau"
+                        value={values.nhomMau}
+                        onChange={formik.handleChange}
+                        disabled={mode !== "add"}
+                    >
+                        <option value="">Chọn nhóm máu</option>
+                        <option value="A">A</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B">B</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB">AB</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O">O</option>
+                        <option value="O-">O-</option>
+                    </select>
                 </div>
                 <div className="input-wrapper">
                     <label>Tiền sử bệnh:</label>

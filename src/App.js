@@ -18,11 +18,11 @@ import './App.css';
 
 
 // route mstaff
-import MSLayout from 'component/MS_Components/MSLayout';
-import SupportRequest from 'component/MS_Components/SupportRequest';
-// import PlanMS from 'component/MS_Components/PlanMS';
 import Feedback from 'component/MS_Components/Feedback';
 import Income from 'component/MS_Components/Income';
+import MSLayout from 'component/MS_Components/MSLayout';
+import SupportRequest from 'component/MS_Components/SupportRequest';
+import WorkSchedule from 'component/MS_Components/WorkSchedule';
 
 //route customer
 import LayoutCus from 'component/cus_components/LayoutCustomer';
@@ -57,6 +57,7 @@ function App() {
 
           {role === "medicalstaff" && (
             <Route path="/" element={<MSLayout />} > 
+              <Route path="WorkSchedule" element={<WorkSchedule />} />
               <Route path="Feedback" element={<Feedback />} />
               <Route path="Services" element={<Services />} />
               <Route path="MedicalRecord" element={<MedicalRecord />} />
