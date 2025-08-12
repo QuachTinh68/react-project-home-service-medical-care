@@ -5,46 +5,13 @@
     padding: 100px 0;
     color: #fff;
     font-family: 'Segoe UI', Arial, sans-serif;
-    min-height: 600px;
+    max-height: 450px;
     display: flex;
     align-items: center;
+    margin: -30px -50px;
 }
 
-/* Background patterns - ECG line and hexagonal shapes */
-.banner::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-        linear-gradient(90deg, 
-            transparent 0%, 
-            rgba(255, 255, 255, 0.1) 10%, 
-            rgba(255, 255, 255, 0.1) 15%, 
-            transparent 20%,
-            rgba(255, 255, 255, 0.1) 30%,
-            rgba(255, 255, 255, 0.1) 35%,
-            transparent 40%,
-            rgba(255, 255, 255, 0.1) 50%,
-            rgba(255, 255, 255, 0.1) 55%,
-            transparent 60%,
-            rgba(255, 255, 255, 0.1) 70%,
-            rgba(255, 255, 255, 0.1) 75%,
-            transparent 80%,
-            rgba(255, 255, 255, 0.1) 90%,
-            rgba(255, 255, 255, 0.1) 95%,
-            transparent 100%
-        ),
-        radial-gradient(circle at 20% 80%, rgba(30, 233, 182, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(30, 233, 182, 0.08) 0%, transparent 50%);
-    background-repeat: repeat-y, no-repeat, no-repeat;
-    background-position: center, bottom left, top right;
-    background-size: 100% 60px, 400px 400px, 400px 400px;
-    opacity: 0.7;
-    pointer-events: none;
-}
+
 
 .banner__container {
     max-width: 1200px;
@@ -86,7 +53,7 @@
 }
 
 .banner__title {
-    font-size: 3.8rem;
+    font-size: 3.2rem;
     font-weight: bold;
     line-height: 1.1;
     margin-bottom: 20px;
@@ -95,7 +62,7 @@
 }
 
 .banner__title-highlight {
-    color: #1de9b6;
+    color: var(--color-xanh-nhat);
     position: relative;
 }
 
@@ -106,7 +73,7 @@
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #1de9b6, transparent);
+    background: linear-gradient(90deg, var(--color-xanh-nhat), transparent);
     border-radius: 2px;
 }
 
@@ -121,7 +88,7 @@
 }
 
 .banner__search-label-icon {
-    color: #1de9b6;
+    color: var(--color-xanh-nhat);
     font-size: 1rem;
 }
 
@@ -131,7 +98,7 @@
     padding: 25px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -156,7 +123,7 @@
 
 .banner__search-input:focus,
 .banner__location-input:focus {
-    border-color: #1de9b6;
+    border-color: var(--color-xanh-nhat);
     box-shadow: 0 0 0 3px rgba(30, 233, 182, 0.1);
     background-color: #fff;
     transform: translateY(-1px);
@@ -164,7 +131,7 @@
 
 .banner__search-input:hover,
 .banner__location-input:hover {
-    border-color: #1de9b6;
+    border-color: var(--color-xanh-nhat);
     background-color: #fff;
 }
 
@@ -193,12 +160,12 @@
 }
 
 .banner__location-input:focus + .banner__location-icon {
-    color: #1de9b6;
+    color: var(--color-xanh-nhat);
 }
 
 .banner__find-button {
-    background-color: #1de9b6;
-    color: #06636d;
+    background-color: var(--color-xanh-nhat);
+    color: white;
     padding: 15px 25px;
     border: none;
     border-radius: 8px;
@@ -227,7 +194,7 @@
 }
 
 .banner__find-button:hover {
-    background-color: #1ac79e;
+    background-color: var(--color-xanh-dam-1-nua);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(30, 233, 182, 0.4);
 }
@@ -288,7 +255,7 @@
     .banner__search-form {
         flex-direction: row;
         align-items: center;
-        gap: 16px;
+        gap: 30px;
         padding: 20px;
     }
     
@@ -364,7 +331,7 @@
     
     .banner__search-form {
         padding: 20px;
-        gap: 15px;
+        gap: 20px;
         flex-direction: column;
     }
     

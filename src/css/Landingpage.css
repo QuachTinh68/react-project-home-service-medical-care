@@ -1,0 +1,91 @@
+.section-header h5 {
+  color: var(--color-xanh-nhat);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  font-size: 32px;
+  color: var(--color-xanh-dam-nhat);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-header .viewMore {
+  font-weight: bold;
+
+}
+/* Services */
+.services-section, .staff-section {
+  margin: 50px 60px;
+}
+.viewMore {
+  color: var(--color-xanh-dam-1-nua);
+}
+.services-list, .staff-list {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+}
+
+.service-card, .staff-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0, 172, 177, 0.08);
+      padding: 32px 28px;
+      text-align: center;
+      flex: 1 1 300px;
+      max-width: 300px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      z-index: 1;
+}
+
+.service-card:hover, .staff-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(0, 172, 177, 0.18);
+      background: #e6f7fa;
+}
+
+.service-icon {
+      font-size: 38px;
+      color: var(--color-xanh-nhat);
+      margin-bottom: 18px;
+}
+
+.service-card h3, .staff-card h3 {
+      font-size: 22px;
+      color: var(--color-xanh-dam-nhat);
+      margin-bottom: 10px;
+}
+
+.service-card p {
+      color: #444;
+      font-size: 16px;
+      margin-bottom: 18px;
+}
+.staff-card .imgStaff {
+  border-radius: 10px;
+}
+
+.btnBook {
+  padding: 8px 20px;
+  background-color: var(--color-xanh-nhat);
+  color: white;
+}
+.btnBook:hover {
+  background-color: var(--color-xanh-dam-1-nua);
+}
+.staff-info h4 {
+  color: var(--color-xanh-dam-1-nua);
+  margin-top: 5px;
+}
+.staff-info button {
+  margin-top: 10px;
+}

@@ -1,14 +1,15 @@
 import React from "react";
+import Banner from "component/cus_components/banner";
+import ServiceView from "component/cus_components/ServiceView";
 
 const LandingPage = () => {
     return (
-
-        <div className="landing-page__content">
-            <h1>Welcome to Medical Service At Home</h1>
-            <p>This is the landing page. Add your content here.</p>
+        <div>
+            <Banner />
+            <ServiceView />
         </div>
-
     );
-};
+}
+
 
 export default LandingPage;

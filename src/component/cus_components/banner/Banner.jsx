@@ -23,7 +23,7 @@ const Banner = () => {
                     </div>
 
                     <h1 className="banner__title">
-                        Find the <span className="banner__title-highlight">Nearest</span> Doctor
+                        Tìm Kiếm Bác Sĩ <span className="banner__title-highlight">Gần Nhất</span>
                     </h1>
 
                     <div className="banner__search-label">
@@ -37,7 +37,7 @@ const Banner = () => {
                         <div className="banner__location-input-wrapper">
                             <input
                                 type="text"
-                                placeholder="Enter your location"
+                                placeholder="Nhập vị trí của bạn"
                                 className="banner__location-input"
                                 value={location}
                                 onChange={(e) => setLocation(e.target.value)}
@@ -47,7 +47,7 @@ const Banner = () => {
 
                         <button type="submit" className="banner__find-button">
                             <FaSearch className="banner__search-icon" />
-                            Find Now
+                            Tìm Ngay
                         </button>
                     </form>
                 </div>
