@@ -373,3 +373,82 @@ tbody tr:hover {
   justify-content: center;
   gap: 200px;
 }
+
+.popup-overlay {
+    position: fixed !important;
+    inset: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+     z-index: 9999; /* Lớn hơn footer */
+}
+.popup {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+}
+.stars {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+.star {
+    cursor: pointer;
+    color: #ccc;
+}
+.star.selected {
+    color: gold;
+}
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btnRate {
+  background-color: orange;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  border-width: 0;
+}
+.btnRate:hover {
+  background-color: #ff5100;
+}
+
+.btnRefundRequest {
+  background-color: var(--color-xanh-dam-1-nua);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  border-width: 0;
+}
+
+.btnRefundRequest:hover {
+  background-color: var(--color-xanh-nhat);
+}
+
+.form-group {
+  padding: 10px;
+}
+.text-title {
+  margin-right: 10px;
+  color: var(--color-xanh-dam-1-nua);
+}
+
+.form-group label {
+  font-weight: bold;
+}
+.form-group input {
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+

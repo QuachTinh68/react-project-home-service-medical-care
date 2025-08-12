@@ -51,10 +51,10 @@ function HeadingCus() {
                     <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <li>Dịch Vụ</li>
                     </NavLink>
-                    <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <NavLink to="/ViewStaff" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <li>Bác Sĩ</li>
                     </NavLink>
-                    <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <NavLink to="/SupportRequest" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <li>Hỗ Trợ</li>
                     </NavLink>
                 </ul>
@@ -69,8 +69,9 @@ function HeadingCus() {
                     <div className="account-dropdown" id="accountDropdown">
                         <ul>
                             <li><Link to="/InforAccount">Thông Tin Tài Khoản</Link></li>
-                            <li><Link to="/SupportRequest">Yêu cầu hỗ trợ</Link></li>
                             <li><Link to="/MedicalRecord">Hồ sơ bệnh án</Link></li>
+                            <li><Link to="/Invoices">Hóa đơn của tôi</Link></li>
+                            <li><Link to="/HistoryServices">Lịch sử dịch vụ</Link></li>
                             <li><Link to="/ChangePass">Đổi Mật Khẩu</Link></li>
                             <li id="logoutBtn" onClick={handleLogout}>Đăng Xuất</li>
                         </ul>

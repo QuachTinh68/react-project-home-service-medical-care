@@ -10,6 +10,7 @@ const INVOICES_INITIAL_VALUES = {
     staffId: "",
     userId: "",
     serviceId: "",
+    diaChi: "",
     tongTien: "",
     status: "pending",
     created: "",
@@ -19,6 +20,7 @@ const INVOICES_INITIAL_VALUES = {
 const ValidateInvoicechema = Yup.object().shape({
     userId: Yup.string().required("Mã bệnh nhân không được để trống!!"),
     staffId: Yup.string().required("Mã nhân viên không được để trống!!"),
+    diaChi: Yup.string().required("Địa chỉ không được để trống!!"),
     tongTien: Yup.string().required("Tổng hóa đơn không được để trống!!"),
 
 });
@@ -81,8 +83,10 @@ function Invoices() {
 
         const matchStatus = filterStatus === "" || inv.status === filterStatus;
 
-        const matchRole = user.role === "admin" || inv.staffId === user.id;
-
+        const matchRole =
+            user.role === "admin" ||
+            (user.role === "staff" && inv.staffId === user.id) ||
+            (user.role === "customer" && inv.userId === user.id);
         return matchSearch && matchStatus && matchRole;
     });
 
@@ -243,7 +247,7 @@ function Invoices() {
                                 <th>Tổng tiền</th>
                                 <th>Trạng thái</th>
                                 <th>Ngày tạo</th>
-                                <th>Người tạo</th>
+                                {user.role !== "customer" && <th>Người tạo</th>}
                                 <th>Thao tác</th>
                             </tr>
                         </thead>
@@ -257,7 +261,7 @@ function Invoices() {
                                     <td>{getServicePrice(invoice.serviceId).toLocaleString()} VND</td>
                                     <td>{getStatusLabel(invoice.status)}</td>
                                     <td>{invoice.created}</td>
-                                    <td>{invoice.creator}</td>
+                                    {user.role !== "customer" && <td>{invoice.creator}</td>}
                                     <td className="managerBtn">
                                         <button className="btn btnView" onClick={() => { setValues(invoice); setMode("view"); }}>Xem</button>
                                         {invoice.status !== "refunded" && user.role === "admin" && (

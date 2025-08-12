@@ -94,7 +94,19 @@ const InvoiceForm = (props) => {
                         ))}
                     </select>
                 </div>
-
+                <div className="input-wrapper">
+                    <input
+                        className={classNames({ error: !!errors["diaChi"] })}
+                        name="diachi"
+                        value={values.diaChi}
+                        onChange={formik.handleChange}
+                        disabled={isView}
+                        placeholder="Địa chỉ"
+                    />
+                    {errors["diaChi"] && (
+                        <p className="error-message">{errors["diaChi"]}</p>
+                    )}
+                </div>
                 <div className="input-wrapper">
                     <input
                         name="tongTien"

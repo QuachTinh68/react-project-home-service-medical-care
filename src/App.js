@@ -25,9 +25,10 @@ import SupportRequest from 'component/MS_Components/SupportRequest';
 import WorkSchedule from 'component/MS_Components/WorkSchedule';
 
 //route customer
+import HistoryServices from 'component/cus_components/HistoryServices';
 import LayoutCus from 'component/cus_components/LayoutCustomer';
+import ViewStaff from 'component/cus_components/ViewStaff';
 import LandingPage from 'features/customer_pages/LandingPage';
-
 function App() {
   const [role, setRole] = useState(null);
   const location = useLocation();
@@ -72,11 +73,13 @@ function App() {
           {/* Route mặc định cho khách (không phải admin/medicalstaff) - Landing Page */}
           {role === "customer" && (
             <Route path="/" element={<LayoutCus />} > 
-              <Route path="/LandingPage" element={<LandingPage />} />
-
+              <Route path="LandingPage" element={<LandingPage />} />
+              <Route path="ViewStaff" element={<ViewStaff />} />
               <Route path="ChangePass" element={<ChangePass />} />
               <Route path="InforAccount" element={<InforAccount />} />
               <Route path="MedicalRecord" element={<MedicalRecord />} />
+              <Route path="Invoices" element={<Invoices />} />
+              <Route path="HistoryServices" element={<HistoryServices />} />
               <Route path="SupportRequest" element={<SupportRequest />} />
             </Route>
             
