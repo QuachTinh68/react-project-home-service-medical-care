@@ -27,6 +27,7 @@ import WorkSchedule from 'component/MS_Components/WorkSchedule';
 //route customer
 import HistoryServices from 'component/cus_components/HistoryServices';
 import LayoutCus from 'component/cus_components/LayoutCustomer';
+import ServicesFull from 'component/cus_components/ServicesFull';
 import ViewStaff from 'component/cus_components/ViewStaff';
 import LandingPage from 'features/customer_pages/LandingPage';
 function App() {
@@ -81,6 +82,7 @@ function App() {
               <Route path="Invoices" element={<Invoices />} />
               <Route path="HistoryServices" element={<HistoryServices />} />
               <Route path="SupportRequest" element={<SupportRequest />} />
+              <Route path="ServicesFull" element={<ServicesFull />} />
             </Route>
             
           )}

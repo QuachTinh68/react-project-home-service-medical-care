@@ -48,7 +48,7 @@ function HeadingCus() {
                     <NavLink to="/LandingPage" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <li>Trang Chủ</li>
                     </NavLink>
-                    <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')}>
+                    <NavLink to="/ServicesFull" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <li>Dịch Vụ</li>
                     </NavLink>
                     <NavLink to="/ViewStaff" className={({ isActive }) => (isActive ? 'active' : '')}>

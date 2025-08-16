@@ -1,0 +1,47 @@
+
+.booking-title {
+  color: var(--color-xanh-dam-1-nua);
+  margin-bottom: 10px;
+}
+.booking-form-b {
+  color: var(--color-xanh-dam-1-nua);
+}
+.booking-form p{ 
+  margin-bottom: 10px;
+}
+.booking-address label {
+  font-weight: bold;
+}
+.booking-address {
+  display: flex;
+  align-items: center;
+}
+.booking-address input {
+  border: 1px solid #ccc;
+  padding: 5px;
+  width: 290px;
+  margin-left: 10px;
+  border-radius: 10px;
+}
+.booking-address textarea {
+  border: 1px solid #ccc;
+  padding: 5px;
+  width: 290px;
+  margin-left: 5px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+.booking-date input{
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 5px;
+  margin-top: 10px;
+}
+.booking-date label, .booking-payment label {
+  font-weight: bold;
+}
+.booking-payment select {
+  width: 200px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}

@@ -5,6 +5,7 @@ const InvoiceForm = (props) => {
     const {
         mode, // "view", "add", "edit"
         methods: formik,
+        role,
         errors,
         values,
         handleClosedForm,
@@ -23,7 +24,24 @@ const InvoiceForm = (props) => {
             }
         }
     }, [values.serviceId, serviceOptions]);
+    // hàm check quyền sửa
+    const canEditField = (fieldName) => {
+        if (isView) return false;
 
+        if (role === "admin") {
+            // admin: có thể sửa status, service, staff, user
+            if (["status", "staffId", "userId", "serviceId"].includes(fieldName)) return true;
+            return false;
+        }
+
+        if (role === "customer") {
+            // customer: chỉ sửa diaChi khi pending
+            if (fieldName === "diaChi" && values.status === "pending") return true;
+            return false;
+        }
+
+        return false;
+    };
     const isView = mode === "view";
     return (
         <div className="invoice-form">
@@ -48,7 +66,7 @@ const InvoiceForm = (props) => {
                         name="staffId"
                         value={values.staffId}
                         onChange={formik.handleChange}
-                        disabled={isView}
+                        disabled={!canEditField("staffId")}
                     >
                         <option value="">-- Chọn nhân viên --</option>
                         {userOptions
@@ -66,7 +84,7 @@ const InvoiceForm = (props) => {
                         name="userId"
                         value={values.userId}
                         onChange={formik.handleChange}
-                        disabled={isView}
+                        disabled={!canEditField("userId")}
                     >
                         <option value="">-- Chọn khách hàng --</option>
                         {userOptions
@@ -84,7 +102,7 @@ const InvoiceForm = (props) => {
                         name="serviceId"
                         value={values.serviceId}
                         onChange={formik.handleChange}
-                        disabled={isView}
+                        disabled={!canEditField("serviceId")}
                     >
                         <option value="">-- Chọn dịch vụ --</option>
                         {serviceOptions.map((s) => (
@@ -100,7 +118,7 @@ const InvoiceForm = (props) => {
                         name="diachi"
                         value={values.diaChi}
                         onChange={formik.handleChange}
-                        disabled={isView}
+                        disabled={!canEditField("diaChi")}
                         placeholder="Địa chỉ"
                     />
                     {errors["diaChi"] && (
@@ -115,7 +133,18 @@ const InvoiceForm = (props) => {
                         placeholder="Tổng tiền"
                     />
                 </div>
-
+                <div className="input-wrapper">
+                    <select
+                        name="thanhToan"
+                        value={values.thanhToan}
+                        onChange={formik.handleChange}
+                        disabled={!canEditField("thanhToan")}
+                    >
+                        <option value="">Chọn phương thức thanh toán</option>
+                        <option value="cash">Tiền mặt</option>
+                        <option value="payment">Chuyển khoản</option>
+                    </select>
+                </div>
                 <div className="input-wrapper">
                     <input
                         name="created"
@@ -131,7 +160,7 @@ const InvoiceForm = (props) => {
                         name="status"
                         value={values.status}
                         onChange={formik.handleChange}
-                        disabled={isView}
+                        disabled={!canEditField("status")}
                     >
                         <option value="">Chọn trạng thái</option>
                         <option value="completed">Hoàn thành</option>

@@ -243,6 +243,26 @@ function HistoryServices() {
                 alert("Lỗi gửi yêu cầu.");
             });
     };
+    const handleCancelInvoice = (invoice) => {
+        const confirmCancel = window.confirm(
+            `Bạn có chắc chắn muốn hủy hóa đơn ${invoice.id} không?`
+        );
+
+        if (!confirmCancel) return;
+        const updatedInvoice = { ...invoice, status: "cancelled" };
+        axios.put(`http://localhost:3001/invoices/${invoice.id}`, updatedInvoice)
+            .then(() => {
+                setInvoices(prev =>
+                    prev.map(inv => inv.id === invoice.id ? updatedInvoice : inv)
+                );
+                alert("Hóa đơn đã được hủy!");
+            })
+            .catch(err => {
+                console.error("Lỗi khi hủy hóa đơn:", err);
+                alert("Lỗi khi hủy.");
+            });
+    };
+
     return (
         <main className="services-container">
             {mode === "list" && (
@@ -309,6 +329,22 @@ function HistoryServices() {
                                             <button className="btn btnRefundRequest" onClick={() => openRefundPopup(invoice)}>
                                                 Yêu cầu hoàn tiền
                                             </button>
+                                        )}
+                                        {invoice.status === "pending" && user.role === "customer" && (
+                                            <>
+                                                <button
+                                                    className="btn btn-delete"
+                                                    onClick={() => handleCancelInvoice(invoice)}
+                                                >
+                                                    Hủy
+                                                </button>
+                                                <button
+                                                    className="btn btn-edit"
+                                                    onClick={() => { setValues(invoice); setMode("editAddress"); }}
+                                                >
+                                                    Sửa
+                                                </button>
+                                            </>
                                         )}
                                     </td>
                                 </tr>
@@ -393,6 +429,7 @@ function HistoryServices() {
                     methods={methods}
                     values={values}
                     errors={errors}
+                    role={user.role}
                     mode={mode}
                     handleClosedForm={handleClosedForm}
                     handleAddNewOrChangeInvoice={handleAddNewOrChangeInvoice}

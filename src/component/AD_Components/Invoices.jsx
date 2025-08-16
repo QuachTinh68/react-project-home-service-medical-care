@@ -190,6 +190,14 @@ function Invoices() {
             default: return "Đã hủy";
         }
     };
+    //switch name thanh toán 
+    const getThanhToanLabel = (thanhToan) => {
+        switch (thanhToan) {
+            case "cash": return "Tiền mặt";
+            case "payment": return "Chuyển khoản";
+            default: return "Tiền mặt";
+        }
+    };
     //hàm đóng form
     const handleClosedForm = () => {
         setMode("list");
@@ -245,6 +253,7 @@ function Invoices() {
                                 <th>Mã khách hàng</th>
                                 <th>Mã dịch vụ</th>
                                 <th>Tổng tiền</th>
+                                <th>PTTH</th>
                                 <th>Trạng thái</th>
                                 <th>Ngày tạo</th>
                                 {user.role !== "customer" && <th>Người tạo</th>}
@@ -259,6 +268,7 @@ function Invoices() {
                                     <td>{invoice.userId}</td>
                                     <td>{invoice.serviceId}</td>
                                     <td>{getServicePrice(invoice.serviceId).toLocaleString()} VND</td>
+                                    <td>{getThanhToanLabel(invoice.thanhToan)}</td>
                                     <td>{getStatusLabel(invoice.status)}</td>
                                     <td>{invoice.created}</td>
                                     {user.role !== "customer" && <td>{invoice.creator}</td>}

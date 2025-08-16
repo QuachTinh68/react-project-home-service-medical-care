@@ -10,11 +10,21 @@
 .section-header h2 {
   font-size: 32px;
   color: var(--color-xanh-dam-nhat);
+  margin-bottom: 20px;
+}
+.section-header-service h2 {
+  font-size: 32px;
+  color: var(--color-xanh-dam-nhat);
 }
 .section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.section-header-service {
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
 .section-header .viewMore {
   font-weight: bold;
@@ -88,4 +98,16 @@
 }
 .staff-info button {
   margin-top: 10px;
+}
+.btnBooking {
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  margin-left: 70px;
+  background-color: var(--color-xanh-nhat);
+  color: white;
+  margin-top: 15px;
+}
+.btnBooking:hover {
+  background-color: var(--color-xanh-dam-1-nua);
 }

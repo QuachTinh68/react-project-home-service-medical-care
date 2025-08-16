@@ -372,7 +372,7 @@
       "description": "Kiểm tra tổng quát toàn bộ cơ thể.",
       "status": "active",
       "created": "2025-07-28",
-      "creator": "ADMIN1"
+      "creator": "ADMIN01"
     },
     {
       "id": "SVC02",
@@ -382,7 +382,7 @@
       "description": "Gói khám cho nhân viên công ty, tổ chức.",
       "status": "active",
       "created": "2025-07-28",
-      "creator": "ADMIN1"
+      "creator": "MS03"
     },
     {
       "id": "SVC03",
@@ -392,7 +392,7 @@
       "description": "Khám tổng quát tại nhà cho người cao tuổi.",
       "status": "active",
       "created": "2025-07-28",
-      "creator": "ADMIN1"
+      "creator": "MS07"
     },
     {
       "id": "SVC04",
@@ -432,7 +432,7 @@
       "description": "Giải quyết các vấn đề tâm lý cá nhân.",
       "status": "pending",
       "created": "2025-07-28",
-      "creator": "MS01"
+      "creator": "MS02"
     },
     {
       "id": "SVC08",
@@ -442,7 +442,7 @@
       "description": "Hỗ trợ giải quyết xung đột gia đình.",
       "status": "pending",
       "created": "2025-07-28",
-      "creator": "MS01"
+      "creator": "MS03"
     },
     {
       "id": "SVC09",
@@ -452,7 +452,7 @@
       "description": "Dịch vụ phục hồi chức năng sau tai biến mạch máu não.",
       "status": "inactive",
       "created": "2025-07-28",
-      "creator": "MS02"
+      "creator": "MS04"
     },
     {
       "id": "SVC10",
@@ -472,7 +472,7 @@
       "description": "Chăm sóc và tư vấn trong suốt thai kỳ.",
       "status": "active",
       "created": "2025-07-28",
-      "creator": "ADMIN1"
+      "creator": "MS05"
     },
     {
       "id": "SVC12",
@@ -482,7 +482,7 @@
       "description": "Tư vấn chế độ ăn uống cho mẹ và bé.",
       "status": "active",
       "created": "2025-07-28",
-      "creator": "ADMIN1"
+      "creator": "MS07"
     },
     {
       "id": "SVC13",
@@ -664,7 +664,8 @@
       "serviceId": "SVC01",
       "diaChi": "8 Bà Triệu, thành phố Huế",
       "tongTien": "200000",
-      "status": "pending",
+      "thanhToan": "cash",
+      "status": "cancelled",
       "created": "2025-04-01",
       "creator": "ADMIN01"
     },
@@ -675,6 +676,7 @@
       "serviceId": "SVC02",
       "diaChi": "15 Trần Hưng Đạo, thành phố Huế",
       "tongTien": "300000",
+      "thanhToan": "cash",
       "status": "completed",
       "created": "2025-04-02",
       "creator": "ADMIN01"
@@ -686,6 +688,7 @@
       "serviceId": "SVC03",
       "diaChi": "81 Nguyễn Trường Tộ, thành phố Huế",
       "tongTien": "150000",
+      "thanhToan": "cash",
       "status": "completed",
       "created": "2025-04-03",
       "creator": "ADMIN01"
@@ -697,6 +700,7 @@
       "serviceId": "SVC04",
       "diaChi": "82 Văn Cao, thành phố Huế",
       "tongTien": "400000",
+      "thanhToan": "payment",
       "status": "cancelled",
       "created": "2025-04-04",
       "creator": "ADMIN01"
@@ -708,6 +712,7 @@
       "serviceId": "SVC05",
       "diaChi": "20 Bà Triệu, thành phố Huế",
       "tongTien": "250000",
+      "thanhToan": "cash",
       "status": "refunded",
       "created": "2025-04-05",
       "creator": "ADMIN01"
@@ -719,6 +724,7 @@
       "serviceId": "SVC01",
       "diaChi": "19 An  Dương Vương, thành phố Huế",
       "tongTien": "180000",
+      "thanhToan": "payment",
       "status": "pending",
       "created": "2025-04-06",
       "creator": "ADMIN01"
@@ -730,6 +736,7 @@
       "serviceId": "SVC02",
       "diaChi": "29 Lê Lợi, thành phố Huế",
       "tongTien": "320000",
+      "thanhToan": "cash",
       "status": "completed",
       "created": "2025-04-07",
       "creator": "ADMIN02"
@@ -741,6 +748,7 @@
       "serviceId": "SVC03",
       "diaChi": "82 Minh Mạng, thành phố Huế",
       "tongTien": "280000",
+      "thanhToan": "cash",
       "status": "pending",
       "created": "2025-04-08",
       "creator": "ADMIN01"
@@ -752,6 +760,7 @@
       "serviceId": "SVC04",
       "diaChi": "13 Mai Thúc Loan, thành phố Huế",
       "tongTien": "220000",
+      "thanhToan": "cash",
       "status": "completed",
       "created": "2025-04-09",
       "creator": "ADMIN01"
@@ -763,6 +772,7 @@
       "serviceId": "SVC05",
       "diaChi": "8 Đinh Tiên Hoàng, thành phố Huế",
       "tongTien": "260000",
+      "thanhToan": "cash",
       "status": "cancelled",
       "created": "2025-04-10",
       "creator": "ADMIN02"
@@ -774,6 +784,7 @@
       "serviceId": "SVC01",
       "diaChi": "28 Trần Hưng Đạo, thành phố Huế",
       "tongTien": "210000",
+      "thanhToan": "cash",
       "status": "completed",
       "created": "2025-04-11",
       "creator": "ADMIN01"
@@ -785,6 +796,7 @@
       "serviceId": "SVC02",
       "diaChi": "251 Bà Triệu, thành phố Huế",
       "tongTien": "230000",
+      "thanhToan": "payment",
       "status": "pending",
       "created": "2025-04-12",
       "creator": "ADMIN01"
@@ -796,9 +808,22 @@
       "serviceId": "SVC07",
       "diaChi": "81 Đinh Tiên Hoàng, thành phố Huế",
       "tongTien": 250000,
+      "thanhToan": "cash",
       "status": "pending",
       "created": "2025-07-29",
       "creator": "ADMIN1"
+    },
+    {
+      "id": "HD14",
+      "staffId": "MS03",
+      "userId": "USER01",
+      "serviceId": "SVC02",
+      "diaChi": "22 Bà Triệu, Huế",
+      "tongTien": 500000,
+      "thanhToan": "cash",
+      "status": "pending",
+      "created": "2025-08-16",
+      "creator": "ADMIN01"
     }
   ],
   "bookings": [
@@ -901,6 +926,15 @@
       "time": "10:00",
       "status": "pending",
       "note": "Tư vấn dinh dưỡng cho mẹ bầu"
+    },
+    {
+      "id": "BOOK11",
+      "customerId": "USER01",
+      "serviceId": "SVC02",
+      "date": "2025-08-17",
+      "time": "08:30",
+      "status": "pending",
+      "note": ""
     }
   ],
   "feedbacks": [

@@ -104,7 +104,7 @@ function SupportRequest() {
                     <input
                         id="searchServicesInput"
                         type="text"
-                        placeholder="Tìm kiếm dịch vụ..."
+                        placeholder="Tìm kiếm yêu cầu..."
                         value={searchTerm}
                         onChange={(e) => {
                             setSearchTerm(e.target.value);

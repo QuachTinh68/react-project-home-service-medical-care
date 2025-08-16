@@ -57,32 +57,21 @@ export default function StaffList() {
     };
     return (
         <main className="staff-container">
-            <div className="section-header">
+            <div className="section-header-service">
                 <h2>Danh sách nhân viên y tế:</h2>
                 {/* Thanh tìm kiếm */}
-            </div>
-
-            <div className="filter-group">
-                <input
-                    id="searchUserInput"
-                    type="text"
-                    placeholder="Tìm kiếm bác sĩ..."
-                    value={searchTerm}
-                    onChange={(e) => {
-                        setSearchTerm(e.target.value);
-                        setCurrentPage(1);
-                    }}
-                />
-                {/* <select
-                    className="filter-specialty"
-                    value={specialty}
-                    onChange={(e) => setSpecialty(e.target.value)}
-                >
-                    <option value="">Chuyên môn</option>
-                    <option value="Bác sĩ">Bác sĩ</option>
-                    <option value="Y tá">Y tá</option>
-                    <option value="Kỹ thuật viên">Kỹ thuật viên</option>
-                </select> */}
+                <div className="filter-group">
+                    <input
+                        id="searchUserInput"
+                        type="text"
+                        placeholder="Tìm kiếm bác sĩ..."
+                        value={searchTerm}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
+                    />
+                </div>
             </div>
 
             {/* Grid hiển thị staff */}
