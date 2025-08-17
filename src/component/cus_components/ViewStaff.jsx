@@ -90,7 +90,6 @@ export default function StaffList() {
                                 <p className="rating">
                                     Đánh giá: {staff.rating || "Chưa có"}/5 ⭐
                                 </p>
-                                <button className="btn btnBook">Đặt Ngay</button>
                             </div>
                         </div>
                     ))}

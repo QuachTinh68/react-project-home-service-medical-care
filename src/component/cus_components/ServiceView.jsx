@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import "../../css/Landingpage.css"
 import { Link } from "react-router-dom";
 import axios from "axios";
+import BookingForm from "./BookingForm";
 
 function ServiceView() {
     const [services, setServices] = useState([]);
     const [users, setUsers] = useState([]);
+    const [selectedService, setSelectedService] = useState(null);
     const icons = [
         "fa-solid fa-user-doctor",
         "fa-solid fa-building",
@@ -48,26 +50,39 @@ function ServiceView() {
         userMap[u.id] = u.name;
     });
     return (
-        <section className="services-section">
-            <div className="section-header">
-                <h2>Dịch vụ nổi bật:</h2>
-                <Link to="/ServicesFull" className="viewMore">Xem toàn bộ <i className="fa-solid fa-arrow-right"></i></Link>
-            </div>
-            <div className="services-list">
-                {services.slice(0, 8).map((svc, index) => (
-                    <div key={index} className="service-card">
-                        <div className="service-icon">
-                            <i className={icons[index % icons.length]}></i>
+        <>
+            <section className="services-section">
+                <div className="section-header">
+                    <h2>Dịch vụ nổi bật:</h2>
+                    <Link to="/ServicesFull" className="viewMore">Xem toàn bộ <i className="fa-solid fa-arrow-right"></i></Link>
+                </div>
+                <div className="services-list">
+                    {services.slice(0, 8).map((svc, index) => (
+                        <div key={index} className="service-card">
+                            <div className="service-icon">
+                                <i className={icons[index % icons.length]}></i>
+                            </div>
+                            <h3>{svc.name}</h3>
+                            <p>{svc.description}</p>
+                            <p>Nhân viên: {userMap[svc.creator] || "Không rõ"}</p>
+                            <p>Giá thành: {svc.price.toLocaleString()} VND</p>
+                            <button className="btn btnBooking"
+                                onClick={() => setSelectedService(svc)}
+                            >Đặt Ngay</button>
                         </div>
-                        <h3>{svc.name}</h3>
-                        <p>{svc.description}</p>
-                        <p>Nhân viên: {userMap[svc.creator] || "Không rõ"}</p>
-                        <p>Giá thành: {svc.price.toLocaleString()} VND</p>
-                        <button className="btn btnBooking">Đặt Ngay</button>
-                    </div>
-                ))}
-            </div>
-        </section>
+                    ))}
+                </div>
+            </section>
+            {
+                selectedService && (
+                    <BookingForm
+                        service={selectedService}
+                        users={users}
+                        onClose={() => setSelectedService(null)}
+                    />
+                )
+            }
+        </>
     );
 }
 
