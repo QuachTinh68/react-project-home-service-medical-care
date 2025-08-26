@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Step3_ResetPasswordForm({ handleSubmit, error }) {
     const [newPassword, setNewPassword] = useState("");
@@ -34,6 +35,9 @@ function Step3_ResetPasswordForm({ handleSubmit, error }) {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
             />
+            <div className="login">
+                <Link to="/Login">Đã có tài khoản?</Link>
+            </div>
             <button type="submit">Xác nhận</button>
             {error && <p className="error">{error}</p>}
         </form>

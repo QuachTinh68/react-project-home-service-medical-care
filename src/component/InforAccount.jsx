@@ -93,7 +93,7 @@ function InforAccount() {
             handleChange={formik.handleChange}
             handleSave={formik.handleSubmit}
             handleCancelEdit={() => {
-                formik.setValues(user); // reset về user cũ
+                formik.setValues(user);
                 setIsEditing(false);
             }}
             handleStartEdit={() => setIsEditing(true)}

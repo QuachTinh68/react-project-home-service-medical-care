@@ -83,19 +83,25 @@ function Account() {
     });
 
     //set page và số data phân trang
+    //tạo biến trang
     const [currentPage, setCurrentPage] = useState(1);
+    //set sẵn số data mỗi trang (10 data / 1 trang)
     const itemsPerPage = 10;
 
-    // Tính tổng số trang
+    // Tính tổng số trang với số data đang có
     const totalPages = Math.ceil(filteredAccounts.length / itemsPerPage);
 
-    // Cắt dữ liệu theo trang
+    // Cắt dữ liệu theo trang để mỗi trang chỉ hiện 10 data
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = filteredAccounts.slice(
         indexOfFirstItem,
         indexOfLastItem
     );
+    //Đi đến page chỉ định
+    const goToPage = (pageNumber) => {
+        setCurrentPage(pageNumber);
+    };
 
     //   Các giá trị sử dụng của form quản lý bởi formik
     const {
@@ -179,9 +185,6 @@ function Account() {
         resetForm();
     };
 
-    const goToPage = (pageNumber) => {
-        setCurrentPage(pageNumber);
-    };
 
     return (
         <main className="account-container">

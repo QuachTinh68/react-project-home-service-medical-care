@@ -26,7 +26,7 @@ function Heading() {
         document.addEventListener("click", handleClickOutside);
         return () => document.removeEventListener("click", handleClickOutside);
     }, []);
-
+    //Đăng xuất
     const handleLogout = (e) => {
         e.preventDefault();
         const confirmed = window.confirm("Bạn có chắc chắn muốn đăng xuất không?");

@@ -10,6 +10,7 @@ function Step1_EmailForm({ username, email, setUsername, setEmail, handleSubmit,
             <input
                 type="text"
                 value={username}
+                placeholder="example: user01"
                 onChange={(e) => setUsername(e.target.value)}
                 required
             />
@@ -17,6 +18,7 @@ function Step1_EmailForm({ username, email, setUsername, setEmail, handleSubmit,
             <input
                 type="email"
                 value={email}
+                placeholder="abc@gmail.com ..."
                 onChange={(e) => setEmail(e.target.value)}
                 required
             />

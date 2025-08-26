@@ -70,7 +70,6 @@ function HeadingCus() {
                         <ul>
                             <li><Link to="/InforAccount">Thông Tin Tài Khoản</Link></li>
                             <li><Link to="/MedicalRecord">Hồ sơ bệnh án</Link></li>
-                            <li><Link to="/Invoices">Hóa đơn của tôi</Link></li>
                             <li><Link to="/HistoryServices">Lịch sử dịch vụ</Link></li>
                             <li><Link to="/ChangePass">Đổi Mật Khẩu</Link></li>
                             <li id="logoutBtn" onClick={handleLogout}>Đăng Xuất</li>
