@@ -13,7 +13,9 @@ const WorkSchedule = () => {
     const [selectedDate, setSelectedDate] = useState(dayjs());
     const [weekDates, setWeekDates] = useState([]);
     const [schedule, setSchedule] = useState(Array.from({ length: 3 }, () => Array.from({ length: 7 }, () => []))
-    ); const [bookings, setBookings] = useState([]);
+    );
+    const [bookings, setBookings] = useState([]);
+    const [services, setServices] = useState([]);
     const [showBookings, setShowBookings] = useState(false);
     const [rejectId, setRejectId] = useState(null);
     const user = JSON.parse(localStorage.getItem("user"));
@@ -64,13 +66,27 @@ const WorkSchedule = () => {
     useEffect(() => {
         const fetchBookings = async () => {
             try {
-                const res = await axios.get('http://localhost:3001/bookings');
+                const [resBookings, resServices] = await Promise.all([
+                    axios.get('http://localhost:3001/bookings'),
+                    axios.get('http://localhost:3001/services')
+                ]);
+
                 const currentWeekDates = weekDates.map(d => d.format('YYYY-MM-DD'));
-                const filtered = res.data.filter(b =>
-                    b.status === "pending" &&
-                    b.staffId === staffId &&
-                    currentWeekDates.includes(b.date)
-                );
+
+                const filtered = resBookings.data
+                    .filter(b =>
+                        b.status === "pending" &&
+                        b.staffId === staffId &&
+                        currentWeekDates.includes(b.date)
+                    )
+                    .map(b => {
+                        const service = resServices.data.find(s => s.id === b.serviceId);
+                        return {
+                            ...b,
+                            serviceName: service ? service.name : "Dịch vụ không rõ"
+                        };
+                    });
+
                 setBookings(filtered);
             } catch (error) {
                 console.error("Lỗi tải bookings:", error);
@@ -80,7 +96,7 @@ const WorkSchedule = () => {
         if (weekDates.length > 0) {
             fetchBookings();
         }
-    }, [weekDates]);
+    }, [weekDates, staffId]);
 
     // Nhận lịch
     const handleAccept = async (booking) => {
@@ -225,7 +241,7 @@ const WorkSchedule = () => {
                         <ul>
                             {bookings.map(booking => (
                                 <li key={booking.id} className="booking-item">
-                                    <strong>{booking.date} - {booking.time}:</strong> {booking.note}
+                                    <strong>{booking.date} - {booking.time}:</strong> {booking.serviceName}
                                     <div className="booking-actions">
                                         <button className="btn btnView" onClick={() => handleAccept(booking)}>Nhận</button>
                                         <button className="btn btn-delete" onClick={() => handleReject(booking.id)}>Từ chối</button>

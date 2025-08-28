@@ -227,7 +227,22 @@ function MedicalRecord() {
                             }}
                         />
                         {user.role === "customer" && !MedicalRecord.some(mr => mr.userId === user.id) && (
-                            <button className="btnAdd" onClick={() => setMode("add")}>Thêm</button>
+                            <button
+                                className="btnAdd"
+                                onClick={() => {
+                                    setValues({
+                                        ...MR_INITIAL_VALUES,
+                                        userId: user.id,
+                                        userName: user.name,      // gán sẵn tên bệnh nhân
+                                        creator: user.id,
+                                        created: new Date().toISOString().slice(0, 10),
+                                        lanCapNhatGanNhat: [],
+                                    });
+                                    setMode("add");
+                                }}
+                            >
+                                Thêm
+                            </button>
                         )}
                     </div>
 

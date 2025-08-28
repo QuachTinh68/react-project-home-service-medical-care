@@ -824,6 +824,18 @@
       "status": "pending",
       "created": "2025-08-16",
       "creator": "ADMIN01"
+    },
+    {
+      "id": "HD15",
+      "staffId": "MS03",
+      "userId": "MS03",
+      "serviceId": "SVC02",
+      "diaChi": "22 Bà Triệu, Huế",
+      "tongTien": 500000,
+      "thanhToan": "cash",
+      "status": "pending",
+      "created": "2025-08-28",
+      "creator": "ADMIN01"
     }
   ],
   "bookings": [
@@ -933,6 +945,16 @@
       "serviceId": "SVC02",
       "date": "2025-08-17",
       "time": "08:30",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "BOOK12",
+      "customerId": "MS03",
+      "staffId": "MS03",
+      "serviceId": "SVC02",
+      "date": "2025-08-29",
+      "time": "09:00",
       "status": "pending",
       "note": ""
     }

@@ -66,7 +66,7 @@ const BookingForm = ({ service, users, onClose }) => {
                 const newBooking = {
                     id: bookingId,
                     customerId: user.id,
-                    staffId: service.creatorId,
+                    staffId: service.creator,
                     serviceId: service.id,
                     date: values.ngayHen,
                     time: values.gioHen,

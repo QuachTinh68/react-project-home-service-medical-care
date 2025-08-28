@@ -28,16 +28,18 @@ const DetailMR = (props) => {
                         : "Chỉnh Sửa Hồ Sơ Bệnh Án"}
             </h3>
             <form onSubmit={formik.handleSubmit}>
-                <div className="input-wrapper">
-                    <label>Mã Hồ Sơ:</label>
-                    <input
-                        name="id"
-                        value={values.id}
-                        onChange={formik.handleChange}
-                        disabled
-                        placeholder="Mã Hồ Sơ"
-                    />
-                </div>
+                {mode !== "add" && (
+                    <div className="input-wrapper">
+                        <label>Mã Hồ Sơ:</label>
+                        <input
+                            name="id"
+                            value={values.id}
+                            onChange={formik.handleChange}
+                            disabled
+                            placeholder="Mã Hồ Sơ"
+                        />
+                    </div>
+                )}
                 <div className="input-wrapper">
                     <label>Mã Bệnh Nhân:</label>
                     <input
@@ -53,11 +55,12 @@ const DetailMR = (props) => {
                     <input
                         name="userName"
                         value={getUserName(values.userId)}
-                        disable
+                        disabled
                         placeholder="Tên Bệnh Nhân"
                     />
                 </div>
                 <div className="input-wrapper">
+                    <label>Nhóm máu:</label>
                     <select
                         name="nhomMau"
                         value={values.nhomMau}
@@ -91,16 +94,18 @@ const DetailMR = (props) => {
                         <p className="error-message">{errors["tienSuBenh"]}</p>
                     )}
                 </div>
-                <div className="input-wrapper">
-                    <label>Ngày tạo</label>
-                    <input
-                        name="created"
-                        value={values.created}
-                        onChange={formik.handleChange}
-                        disabled
-                        placeholder="Ngày tạo"
-                    />
-                </div>
+                {mode !== "add" && (
+                    <div className="input-wrapper">
+                        <label>Ngày tạo</label>
+                        <input
+                            name="created"
+                            value={values.created}
+                            onChange={formik.handleChange}
+                            disabled
+                            placeholder="Ngày tạo"
+                        />
+                    </div>
+                )}
                 {Array.isArray(values.lanCapNhatGanNhat) && values.lanCapNhatGanNhat.length > 0 && (
                     <div className="input-wrapper">
                         <label>Lần cập nhật gần nhất:</label>

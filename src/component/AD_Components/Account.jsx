@@ -134,7 +134,7 @@ function Account() {
         // Nếu acction là add
         if (action === "add") {
             const newId = generateUniqueId(role);
-            const created = new Date().toISOString().slice(0, 10);
+            const created = new Date().toLocaleDateString("vi-VN");
 
             const newAccount = {
                 ...values,
@@ -230,6 +230,8 @@ function Account() {
                         <button
                             className="btn-add"
                             onClick={() => {
+                                resetForm();
+                                setValues(ACCOUNT_INITIAL_VALUES);
                                 setMode("add");
                             }}
                         >
@@ -329,7 +331,7 @@ function Account() {
                     <button
                         className="page-btn"
                         onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage === 1}
+                        disabled={currentPage === totalPages || totalPages === 0}
                     >
                         Trang trước
                     </button>
