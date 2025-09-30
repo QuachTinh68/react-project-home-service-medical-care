@@ -25,8 +25,10 @@ import SupportRequest from 'component/MS_Components/SupportRequest';
 import WorkSchedule from 'component/MS_Components/WorkSchedule';
 
 //route customer
+import DoctorSelection from 'component/cus_components/DoctorSelection';
 import HistoryServices from 'component/cus_components/HistoryServices';
 import LayoutCus from 'component/cus_components/LayoutCustomer';
+import ServiceDetail from 'component/cus_components/ServiceDetail';
 import ServicesFull from 'component/cus_components/ServicesFull';
 import ViewStaff from 'component/cus_components/ViewStaff';
 import LandingPage from 'features/customer_pages/LandingPage';
@@ -83,6 +85,8 @@ function App() {
               <Route path="HistoryServices" element={<HistoryServices />} />
               <Route path="SupportRequest" element={<SupportRequest />} />
               <Route path="ServicesFull" element={<ServicesFull />} />
+              <Route path="ServiceDetail/:serviceId" element={<ServiceDetail />} />
+              <Route path="DoctorSelection/:categoryId" element={<DoctorSelection />} />
             </Route>
             
           )}

@@ -85,7 +85,7 @@ function Invoices() {
 
         const matchRole =
             user.role === "admin" ||
-            (user.role === "medicalstaff" && inv.staffId === user.id) ||
+            (user.role === "staff" && inv.staffId === user.id) ||
             (user.role === "customer" && inv.userId === user.id);
         return matchSearch && matchStatus && matchRole;
     });

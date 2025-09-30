@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../css/Landingpage.css";
 import "../../css/booking.css";
 import axios from "axios";
 import BookingForm from "./BookingForm";
 function ServicesFull() {
+    const navigate = useNavigate();
     const [services, setServices] = useState([]);
     const [users, setUsers] = useState([]);
     const [selectedService, setSelectedService] = useState(null);
@@ -55,7 +57,7 @@ function ServicesFull() {
     });
     //gán biến để filter và search
     const [searchTerm, setSearchTerm] = useState("");
-    const [priceFilter, setPriceFilter] = useState(""); // "", "<150", "150-250", ">250"
+    const [priceFilter, setPriceFilter] = useState(""); // "", "<200000", "200000-350000", ">350000"
 
     // Lọc dữ liệu theo tìm kiếm và bộ lọc
     const filteredServices = services.filter((svc) => {
@@ -130,9 +132,17 @@ function ServicesFull() {
                             <p>{svc.description}</p>
                             <p>Nhân viên: {userMap[svc.creator] || "Không rõ"}</p>
                             <p>Giá thành: {svc.price.toLocaleString()} VND</p>
-                            <button className="btn btnBooking"
-                                onClick={() => setSelectedService(svc)}
-                            >Đặt Ngay</button>
+                            <div className="service-card-actions">
+                                <button className="btn btnViewDetails"
+                                    onClick={() => navigate(`/ServiceDetail/${svc.id}`)}
+                                >Xem chi tiết</button>
+                                <button className="btn btnSelectDoctor"
+                                    onClick={() => navigate(`/DoctorSelection/${svc.categoryId}`)}
+                                >Chọn bác sĩ</button>
+                                <button className="btn btnBooking"
+                                    onClick={() => setSelectedService(svc)}
+                                >Đặt Ngay</button>
+                            </div>
                         </div>
                     ))}
                 </div>

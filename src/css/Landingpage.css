@@ -133,10 +133,65 @@
   display: flex;
   align-items: center;
   margin-left: 70px;
-  background-color: var(--color-xanh-nhat);
+  background: linear-gradient(135deg, var(--color-xanh-nhat) 0%, var(--color-xanh-dam-1-nua) 100%);
   color: white;
   margin-top: 15px;
+  border: none;
+  border-radius: var(--border-goc);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 172, 177, 0.2);
 }
 .btnBooking:hover {
-  background-color: var(--color-xanh-dam-1-nua);
+  background: linear-gradient(135deg, var(--color-xanh-dam-1-nua) 0%, var(--color-xanh-dam-nhat) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 172, 177, 0.3);
+}
+
+.btnViewDetails {
+  background: var(--color-xanh-dam-1-nua);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--border-goc);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-right: 10px;
+  box-shadow: 0 2px 8px rgba(26, 106, 115, 0.2);
+}
+
+.btnViewDetails:hover {
+  background: var(--color-xanh-dam-nhat);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(26, 106, 115, 0.3);
+}
+
+.btnSelectDoctor {
+  background: var(--color-xanh-la);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--border-goc);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-right: 10px;
+  box-shadow: 0 2px 8px rgba(8, 215, 94, 0.2);
+}
+
+.btnSelectDoctor:hover {
+  background: var(--color-xanh-nhat);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(8, 215, 94, 0.3);
+}
+
+.service-card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+  margin-left: 0;
+  flex-wrap: wrap;
 }

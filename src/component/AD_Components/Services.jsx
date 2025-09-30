@@ -5,6 +5,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import DetailServices from "./DetailServices";
 
+//giá trị ban đầu của form
 const SERVICES_INITIAL_VALUES = {
     id: "",
     name: "",
@@ -71,7 +72,7 @@ function Services() {
     //gán biến để filter và search
     const [searchTerm, setSearchTerm] = useState("");
     const [filterStatus, setFilterStatus] = useState("");
-    const [priceFilter, setPriceFilter] = useState(""); // "", "<150", "150-250", ">250"
+    const [priceFilter, setPriceFilter] = useState(""); // "", "<200000", "200000-350000", ">350000"
     const [categoryFilter, setCategoryFilter] = useState(""); // Mã phân loại hoặc ""
 
 
@@ -120,7 +121,7 @@ function Services() {
         setValues,
         validateForm,
         validateField,
-        ...methods
+        ...methods //các phương thức của formik 
     } = useFormik({
         initialValues: SERVICES_INITIAL_VALUES,
         onSubmit: async (values) => {

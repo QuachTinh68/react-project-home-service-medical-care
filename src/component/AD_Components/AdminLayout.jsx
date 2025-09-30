@@ -6,7 +6,6 @@ import Footer from "../Footer";
 import { Outlet } from "react-router-dom";
 import '../../css/layout.css'
 
-
 const AdminLayout = () => {
     return (
         <div className="layout">

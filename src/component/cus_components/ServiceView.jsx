@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import "../../css/Landingpage.css"
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import BookingForm from "./BookingForm";
 
 function ServiceView() {
+    const navigate = useNavigate();
     const [services, setServices] = useState([]);
     const [users, setUsers] = useState([]);
     const [selectedService, setSelectedService] = useState(null);
@@ -39,12 +40,12 @@ function ServiceView() {
                         creatorRole: creator ? creator.role : "N/A"
                     };
                 });
-
                 setServices(merged);
                 setUsers(users);
             })
             .catch(err => console.error(err));
     }, []);
+
     const userMap = {};
     users.forEach(u => {
         userMap[u.id] = u.name;
@@ -66,9 +67,17 @@ function ServiceView() {
                             <p>{svc.description}</p>
                             <p>Nhân viên: {userMap[svc.creator] || "Không rõ"}</p>
                             <p>Giá thành: {svc.price.toLocaleString()} VND</p>
-                            <button className="btn btnBooking"
-                                onClick={() => setSelectedService(svc)}
-                            >Đặt Ngay</button>
+                            <div className="service-card-actions">
+                                <button className="btn btnViewDetails"
+                                    onClick={() => navigate(`/ServiceDetail/${svc.id}`)}
+                                >Xem chi tiết</button>
+                                <button className="btn btnSelectDoctor"
+                                    onClick={() => navigate(`/DoctorSelection/${svc.categoryId}`)}
+                                >Chọn bác sĩ</button>
+                                <button className="btn btnBooking"
+                                    onClick={() => setSelectedService(svc)}
+                                >Đặt Ngay</button>
+                            </div>
                         </div>
                     ))}
                 </div>
